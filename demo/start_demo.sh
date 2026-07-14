@@ -1,12 +1,14 @@
 #!/bin/bash
+# Oncura Streamlit demo — browser UI at http://localhost:8501
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
+VENV="$ROOT/.venv"
 
 echo ""
-echo " Oncura Demo"
-echo " ==========="
+echo " Oncura Demo (browser)"
+echo " ====================="
 echo " Research only — not for clinical use."
 echo ""
 
@@ -28,23 +30,29 @@ fi
 
 for f in models/multimodal_real_tcga_random_forest.pkl models/scalers.pkl streamlit_app.py; do
   if [[ ! -f "$f" ]]; then
-    echo " Missing $f — unzip the full Oncura-Demo package."
+    echo " Missing $f — clone the full repo (demo/models/)."
     read -r -p "Press Enter to close..."
     exit 1
   fi
 done
 
+if [[ ! -d "$VENV" ]]; then
+  echo " Creating local environment (first run only)..."
+  "$PY" -m venv "$VENV"
+fi
+
 echo " Installing dependencies (first run may take a minute)..."
-"$PY" -m pip install -q -r requirements_streamlit.txt
+"$VENV/bin/pip" install -q --upgrade pip
+"$VENV/bin/pip" install -q -r requirements_streamlit.txt
 
 pkill -f "streamlit run streamlit_app.py" 2>/dev/null || true
 sleep 1
 
 echo ""
-echo " Starting demo... browser should open at http://localhost:8501"
-echo " Press Ctrl+C in this window to stop."
+echo " Open in your browser: http://localhost:8501"
+echo " Press Ctrl+C here to stop."
 echo ""
 
-exec "$PY" -m streamlit run streamlit_app.py \
+exec "$VENV/bin/python" -m streamlit run streamlit_app.py \
   --server.port 8501 \
   --server.address localhost

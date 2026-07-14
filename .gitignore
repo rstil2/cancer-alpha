@@ -66,8 +66,8 @@ scalable_tcga_downloader.py
 # Large model files (keep only minimal demo models)
 models_large_scale/
 *.pth
-!cancer_genomics_ai_demo_minimal/models/*.pkl
-!cancer_genomics_ai_demo_minimal/models/*.json
+!demo/models/*.pkl
+!demo/models/*.json
 
 # Data processing pipelines
 data/
@@ -118,7 +118,7 @@ requirements_installed.flag
 
 # Pickle model files (keep only demo models)
 *.pkl
-!cancer_genomics_ai_demo_minimal/models/*.pkl
+!demo/models/*.pkl
 
 # Joblib model files
 *.joblib
@@ -236,3 +236,11 @@ experiments/*_output.txt
 # Production deployment configs
 PRODUCTION_DEPLOYMENT.md
 serve_demo.py
+
+# Demo native build artifacts
+demo/.build-venv/
+demo/.test-venv/
+demo/.venv/
+demo/dist/
+demo/build/
+demo/*.spec
