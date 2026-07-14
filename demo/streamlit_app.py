@@ -86,6 +86,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+st.caption("Oncura demo build 2026-07-14 · hosted Streamlit")
 
 # Define feature names matching the trained models (110 features total)
 FEATURE_NAMES = (
