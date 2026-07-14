@@ -1,9 +1,8 @@
-# Streamlit Community Cloud + local demo deps (keep lean)
-streamlit>=1.28.0,<1.55
-pandas>=1.5.0,<3
-numpy>=1.23.0,<2.3
 joblib>=1.3.0
 scikit-learn==1.8.0
-matplotlib>=3.6.0,<4
-plotly>=5.15.0,<6
-shap>=0.42.0,<1
+numpy>=1.23.0,<2.3
+pandas>=1.5.0
+matplotlib>=3.6.0
+plotly>=5.15.0
+shap>=0.42.0
+streamlit>=1.28.0,<1.55

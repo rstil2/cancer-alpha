@@ -3,7 +3,9 @@
 Hosted Streamlit app (preferred): **https://oncura-demo.streamlit.app**
 
 One-click deploy (first time only):  
-https://share.streamlit.io/deploy?repository=rstil2/cancer-alpha&branch=main&mainModule=demo/streamlit_app.py
+https://share.streamlit.io/deploy?repository=rstil2/cancer-alpha&branch=main&mainModule=streamlit_app.py
+
+In Streamlit Cloud settings, Main file path = `streamlit_app.py` (repo root).
 
 ## Local
 

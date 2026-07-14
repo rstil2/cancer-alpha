@@ -17,15 +17,47 @@ Author: Dr. R. Craig Stillwell
 License: Academic use — see LICENSE
 """
 
+import importlib
+import subprocess
+import sys
+import warnings
+from pathlib import Path
+
+# Streamlit Cloud sometimes boots before deps finish installing; ensure core packages.
+def _ensure_packages(specs):
+    missing = []
+    for spec, module in specs:
+        try:
+            importlib.import_module(module)
+        except ImportError:
+            missing.append(spec)
+    if missing:
+        subprocess.check_call(
+            [sys.executable, "-m", "pip", "install", "--quiet", *missing],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.STDOUT,
+        )
+
+
+_ensure_packages(
+    [
+        ("joblib>=1.3.0", "joblib"),
+        ("scikit-learn==1.8.0", "sklearn"),
+        ("numpy>=1.23.0,<2.3", "numpy"),
+        ("pandas>=1.5.0", "pandas"),
+        ("matplotlib>=3.6.0", "matplotlib"),
+        ("plotly>=5.15.0", "plotly"),
+        ("shap>=0.42.0", "shap"),
+    ]
+)
+
 import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
 import pickle
-from pathlib import Path
 import matplotlib.pyplot as plt
 import plotly.express as px
-import warnings
 warnings.filterwarnings('ignore')
 
 # SHAP is optional — graceful fallback if unavailable
