@@ -2,7 +2,17 @@
 
 Multi-modal TCGA cancer classification — research code and a **browser demo**.
 
-## Demo
+## Live demo (one click)
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=rstil2/cancer-alpha&branch=main&mainModule=demo/streamlit_app.py)
+
+If the badge opens Streamlit Community Cloud for the first time: sign in with GitHub → set app URL to **oncura-demo** → Deploy. After that, the public link is:
+
+**https://oncura-demo.streamlit.app**
+
+Research demo only — not for clinical use.
+
+## Run locally
 
 ```bash
 git clone https://github.com/rstil2/cancer-alpha.git
@@ -12,7 +22,7 @@ cd cancer-alpha
 
 Open **http://localhost:8501**
 
-Research demo only — not for clinical use. See [demo/](demo/).
+Details: [demo/](demo/)
 
 ---
 
