@@ -193,6 +193,16 @@ pipeline_output/
 science/*
 !science/jbi_revision/
 science/jbi_revision/**/.DS_Store
+# Track audited rebuild text/code (not generated binaries or large matrices)
+!science/audit_2026-07-30/
+!science/audit_2026-07-30/**
+science/audit_2026-07-30/**/__pycache__/
+science/audit_2026-07-30/**/*.docx
+science/audit_2026-07-30/**/*.png
+science/audit_2026-07-30/**/*.pkl
+science/audit_2026-07-30/freeze/
+science/audit_2026-07-30/zenodo_staging/files/
+science/audit_2026-07-30/github_release_staging/
 paper-repository/
 reproducibility_package/
 manuscripts/reproducibility_package/
