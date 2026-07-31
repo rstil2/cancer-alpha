@@ -63,37 +63,37 @@ def _plain_pipe(clf) -> ImbPipeline:
 
 def build_specs(n_classes: int) -> list[ModelSpec]:
     return [
-        ModelSpec("LightGBM + SMOTE", "3.2M", True, lambda s, _: lgb.LGBMClassifier(
+        ModelSpec("LightGBM + SMOTE", "3.2e6", True, lambda s, _: lgb.LGBMClassifier(
             objective="multiclass", num_class=n_classes, n_estimators=300,
             learning_rate=0.05, num_leaves=31, max_depth=6, random_state=s, verbosity=-1,
         )),
-        ModelSpec("Grad. Boosting + SMOTE", "2.8M", True, lambda s, _: GradientBoostingClassifier(
+        ModelSpec("Grad. Boosting + SMOTE", "2.8e6", True, lambda s, _: GradientBoostingClassifier(
             n_estimators=200, max_depth=6, learning_rate=0.05, random_state=s,
         )),
-        ModelSpec("XGBoost + SMOTE", "3.1M", True, lambda s, _: xgb.XGBClassifier(
+        ModelSpec("XGBoost + SMOTE", "3.1e6", True, lambda s, _: xgb.XGBClassifier(
             objective="multi:softprob", num_class=n_classes, n_estimators=300,
             max_depth=6, learning_rate=0.05, random_state=s, verbosity=0,
         )),
-        ModelSpec("Random Forest", "2.5M", True, lambda s, _: RandomForestClassifier(
+        ModelSpec("Random Forest", "2.5e6", True, lambda s, _: RandomForestClassifier(
             n_estimators=300, max_depth=15, random_state=s, n_jobs=-1,
         )),
-        ModelSpec("Grad. Boosting (no SMOTE)", "2.8M", False, lambda s, _: GradientBoostingClassifier(
+        ModelSpec("Grad. Boosting (no SMOTE)", "2.8e6", False, lambda s, _: GradientBoostingClassifier(
             n_estimators=200, max_depth=6, learning_rate=0.05, random_state=s,
         )),
-        ModelSpec("SVM (RBF)", "1.2K", True, lambda s, _: SVC(kernel="rbf", probability=False, random_state=s)),
+        ModelSpec("SVM (RBF)", "1.2e3", True, lambda s, _: SVC(kernel="rbf", probability=False, random_state=s)),
         ModelSpec("Logistic Regression", "880", True, lambda s, _: LogisticRegression(
             max_iter=2000, random_state=s, multi_class="multinomial",
         )),
-        ModelSpec("Deep Neural Network", "8M", True, lambda s, _: MLPClassifier(
+        ModelSpec("Deep Neural Network (MLP)", "8e6", True, lambda s, _: MLPClassifier(
             hidden_layer_sizes=(512, 256, 128, 64), max_iter=400, random_state=s,
         )),
-        ModelSpec("Tabular MLP (TabTransformer proxy)", "12M", True, lambda s, _: MLPClassifier(
+        ModelSpec("Wide MLP (tabular depth proxy)", "1.2e7", True, lambda s, _: MLPClassifier(
             hidden_layer_sizes=(768, 512, 256, 128, 64), max_iter=500, random_state=s,
         )),
-        ModelSpec("Multi-layer MLP (Transformer proxy)", "58M", True, lambda s, _: MLPClassifier(
+        ModelSpec("Deeper MLP (capacity proxy)", "5.8e7", True, lambda s, _: MLPClassifier(
             hidden_layer_sizes=(1024, 1024, 512, 512, 256, 128), max_iter=600, random_state=s,
         )),
-        ModelSpec("Stacking Ensemble", "3.5M", True, lambda s, _: StackingClassifier(
+        ModelSpec("Stacking Ensemble", "3.5e6", True, lambda s, _: StackingClassifier(
             estimators=[
                 ("lgb", lgb.LGBMClassifier(
                     objective="multiclass", num_class=n_classes, n_estimators=150,
@@ -108,7 +108,7 @@ def build_specs(n_classes: int) -> list[ModelSpec]:
             final_estimator=LogisticRegression(max_iter=1000, random_state=s),
             cv=3,
         )),
-        ModelSpec("LightGBM (no SMOTE)", "3.2M", False, lambda s, _: lgb.LGBMClassifier(
+        ModelSpec("LightGBM (no SMOTE)", "3.2e6", False, lambda s, _: lgb.LGBMClassifier(
             objective="multiclass", num_class=n_classes, n_estimators=300,
             learning_rate=0.05, num_leaves=31, max_depth=6, random_state=s, verbosity=-1,
         )),
@@ -171,12 +171,17 @@ def main():
         std = float(np.std(valid, ddof=1)) if len(valid) > 1 else 0.0
         print(f"  {spec.name}: {mean:.1%} ± {std:.1%}")
 
-        # Parse param count from label (e.g. "3.2M" -> 3.2e6)
-        p = spec.params_approx.replace("M", "").replace("K", "")
-        if "K" in spec.params_approx:
-            comp = float(p) * 1e3
-        else:
-            comp = float(p) * 1e6
+        # Parse param count from scientific label (e.g. "3.2e6", "880", "1.2e3")
+        label = spec.params_approx.strip().upper()
+        try:
+            if label.endswith("M"):
+                comp = float(label[:-1]) * 1e6
+            elif label.endswith("K"):
+                comp = float(label[:-1]) * 1e3
+            else:
+                comp = float(label)
+        except ValueError:
+            comp = float("nan")
 
         table.append({
             "model": spec.name,
@@ -207,7 +212,10 @@ def main():
         "n_independent_runs": N_INDEPENDENT_RUNS,
         "models": table,
         "complexity_accuracy_correlation": correlation,
-        "note": "TabTransformer/Multi-modal Transformer rows use MLP proxies at matched depth.",
+        "note": (
+            "Deep rows are ordinary MLPClassifier depth/capacity proxies — "
+            "not TabTransformer or attention-based transformers."
+        ),
     }
 
     with open(OUTPUT_DIR / "architecture_benchmark.json", "w") as f:

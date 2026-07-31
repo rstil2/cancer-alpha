@@ -32,16 +32,39 @@ TARGET_CLASS_COUNTS = {
     "TCGA-LIHC": 11,
 }
 
+# Clinical features used as predictors. Outcome / post-diagnosis fields are
+# excluded by default (see EXCLUDE_OUTCOME_CLINICAL) to avoid label leakage.
+CLINICAL_FEATURE_NAMES = [
+    "clin_age",
+    "clin_gender",
+    "clin_stage",
+    "clin_grade",
+    "clin_lymph_nodes",
+]
+
+OUTCOME_CLINICAL_FEATURE_NAMES = [
+    "clin_vital",
+    "clin_days_to_death",
+    "clin_days_to_last_followup",
+    "clin_tumor_status",
+    "clin_neoplasm",
+]
+
+# Set True only for explicit leakage-ablation experiments.
+INCLUDE_OUTCOME_CLINICAL = False
+
 FEATURE_COUNTS = {
     "methylation": 20,
     "mutation": 25,
     "copy_number": 20,
-    "fragmentomics": 15,
-    "clinical": 10,
-    "icgc_expression": 20,
+    "fragmentomics": 15,  # CN-derived proxies — label as proxies in manuscripts
+    "clinical": len(CLINICAL_FEATURE_NAMES) + (
+        len(OUTCOME_CLINICAL_FEATURE_NAMES) if INCLUDE_OUTCOME_CLINICAL else 0
+    ),
+    "icgc_expression": 20,  # TCGA expression gene proxies — not ARGO multi-omics
 }
 
-TOTAL_FEATURES = sum(FEATURE_COUNTS.values())  # 110
+TOTAL_FEATURES = sum(FEATURE_COUNTS.values())
 
 # Top CpGs / genes selected on first full pass and frozen in output_dir
 TOP_METHYLATION_PROBES = 20
