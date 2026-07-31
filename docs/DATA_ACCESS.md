@@ -12,34 +12,45 @@
 2. Run the canonical pipeline:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-pipeline.txt
 python src/pipeline/step1_file_mapping.py
 python src/pipeline/step2_expression_features.py
 python src/pipeline/step2b_methylation_features.py
 python src/pipeline/step3_mutation_features.py
-python src/pipeline/step4_train_evaluate.py
+python src/pipeline/step4_nested_cv.py
+python src/pipeline/step4_leakage_free.py   # optional locked-split continuity
 ```
 
-3. Verify: `data/real_model_results/model_results.json` → LightGBM test balanced accuracy ≈ **0.984**.
+3. Verify nested: `data/real_model_results_nested_cv/nested_cv_summary.json` → outer BA ≈ **0.974 ± 0.011**.
+4. Verify locked split: `data/real_model_results_leakage_free/model_results.json` → CV champion XGBoost ≈ **0.980**.
 
-See [science/jbi_revision/supplementary/REPRODUCTION_GUIDE.md](../science/jbi_revision/supplementary/REPRODUCTION_GUIDE.md).
+The older `data/real_model_results/model_results.json` is retained for provenance
+only. It records the superseded global-feature-selection workflow and must not be
+used for current scientific claims.
 
 ### Option B: Use local processed outputs (developer machine)
 
-If you already ran the pipeline, these files exist locally:
-
 | File | Purpose |
 |------|---------|
-| `data/real_model_results/expression_features.pkl` | Gene expression matrix |
-| `data/real_model_results/methylation_features.pkl` | Methylation matrix |
+| `data/real_model_results/expression_features_wide.pkl` | Wide expression matrix |
+| `data/real_model_results/methylation_features_wide.pkl` | Wide methylation matrix |
 | `data/real_model_results/mutation_features.pkl` | Mutation features |
-| `data/real_model_results/model_results.json` | All model metrics |
-| `data/real_model_results/best_model.pkl` | Trained LightGBM |
+| `data/real_model_results_nested_cv/` | Primary nested-CV metrics |
+| `data/real_model_results_leakage_free/` | Locked-split continuity metrics |
+| `data/real_model_results/model_results.json` | Historical provenance only |
 | `data/file_patient_mapping.csv` | GDC file → patient map |
 
-### Option C: Zenodo (planned)
+### Option C: GitHub Release
 
-Processed feature matrices, predictions, and SHAP values will be deposited on **Zenodo upon JBI acceptance**. Until then, use Option A or contact the author.
+Processed feature matrices and audited predictions are published as GitHub Release
+assets:
+
+https://github.com/rstil2/cancer-alpha/releases/tag/v2026.07.30-study2-audit
+
+Files >100 MB cannot live in git history. GDC sampling confirmed open access for
+queried Primary Tumor source UUIDs
+(`science/audit_2026-07-30/provenance/gdc_access_check.json`). Acknowledge TCGA/GDC
+and do not attempt re-identification.
 
 ---
 

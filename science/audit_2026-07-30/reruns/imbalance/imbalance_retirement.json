@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-07-30T19:51:36.470427+00:00",
+  "status": "RETIRED_AS_STUDY2_EVIDENCE",
+  "legacy_claim": {
+    "balanced_ba": 0.9638888888888889,
+    "imbalanced_ba": 0.9573804909560724,
+    "source_script": "experiments/imbalance_stress_test.py",
+    "source_matrix": "data/real_tcga_large/real_tcga_features_cleaned.csv",
+    "matrix_shape": {
+      "n_samples": 1200,
+      "n_features": 2000
+    }
+  },
+  "why_invalid_for_study2": [
+    "Uses 1,200\u00d72,000 anonymous feature matrix, not Study 2's 1,248\u00d74,063 patient-linked features.",
+    "Natural-prevalence test is resampled from the balanced holdout with replacement for common classes.",
+    "np.random.choice is unseeded \u2192 non-reproducible.",
+    "Hard-coded prevalence approximations, not derived from a documented target population.",
+    "Balanced accuracy is largely prevalence-invariant; resampling changes case composition rather than testing prevalence shift cleanly."
+  ],
+  "study2_canonical_shape": {
+    "n_samples": 1248,
+    "n_features": 4063
+  },
+  "replacement": {
+    "method": "prevalence_weighted_recall_on_same_predictions_no_resampling",
+    "natural_prevalence_used": {
+      "TCGA-BRCA": 0.3,
+      "TCGA-COAD": 0.12,
+      "TCGA-HNSC": 0.08,
+      "TCGA-LIHC": 0.03,
+      "TCGA-LUAD": 0.18,
+      "TCGA-LUSC": 0.1,
+      "TCGA-PRAD": 0.15,
+      "TCGA-STAD": 0.04
+    },
+    "normalized_weights": {
+      "TCGA-BRCA": 0.3,
+      "TCGA-COAD": 0.12,
+      "TCGA-HNSC": 0.08,
+      "TCGA-LIHC": 0.03,
+      "TCGA-LUAD": 0.18,
+      "TCGA-LUSC": 0.1,
+      "TCGA-PRAD": 0.15,
+      "TCGA-STAD": 0.04
+    },
+    "per_class_recall": {
+      "TCGA-BRCA": 1.0,
+      "TCGA-COAD": 1.0,
+      "TCGA-HNSC": 0.967741935483871,
+      "TCGA-LIHC": 0.9375,
+      "TCGA-LUAD": 0.967741935483871,
+      "TCGA-LUSC": 0.967741935483871,
+      "TCGA-PRAD": 1.0,
+      "TCGA-STAD": 1.0
+    },
+    "balanced_accuracy": 0.9800907258064516,
+    "prevalence_weighted_recall": 0.9865120967741936,
+    "delta_pp": 0.64,
+    "note": "This does not claim a new independent cohort. It reweights the same held-out predictions. The legacy 0.7 pp claim from real_tcga_large is retired."
+  },
+  "replacement_method": "Prevalence-weighted recall on audited Study 2 held-out predictions without duplicating or discarding patients.",
+  "manuscript_guidance": [
+    "Do not cite 96.4% \u2192 95.7% (\u22120.7 pp) as Study 2 robustness evidence.",
+    "If a prevalence analysis is retained, use the audited prevalence-weighted recall and state limitations.",
+    "Prefer a future independent natural-prevalence cohort for a stronger claim."
+  ]
+}

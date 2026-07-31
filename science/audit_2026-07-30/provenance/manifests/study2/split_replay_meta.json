@@ -1,0 +1,36 @@
+{
+  "pipeline": "src/pipeline/step4_train_evaluate.py (replayed)",
+  "random_state": 42,
+  "samples_per_class_target": 156,
+  "samples_per_class_used": 156,
+  "n_common_multimodal": 1432,
+  "n_balanced": 1248,
+  "n_train": 998,
+  "n_test": 250,
+  "n_features": 4063,
+  "classes": [
+    "TCGA-BRCA",
+    "TCGA-COAD",
+    "TCGA-HNSC",
+    "TCGA-LIHC",
+    "TCGA-LUAD",
+    "TCGA-LUSC",
+    "TCGA-PRAD",
+    "TCGA-STAD"
+  ],
+  "class_counts_balanced": {
+    "TCGA-LUAD": 156,
+    "TCGA-LUSC": 156,
+    "TCGA-PRAD": 156,
+    "TCGA-LIHC": 156,
+    "TCGA-COAD": 156,
+    "TCGA-STAD": 156,
+    "TCGA-BRCA": 156,
+    "TCGA-HNSC": 156
+  },
+  "warnings": [
+    "This reconstructs IDs using current matrices + seed 42.",
+    "Original run did not save split manifests; membership is best-effort replay.",
+    "Feature selection and scaling in original run used full cohort (leakage)."
+  ]
+}

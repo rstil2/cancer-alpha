@@ -1,0 +1,252 @@
+{
+  "generated_at": "2026-07-30T19:51:36.496720+00:00",
+  "manuscript_id": "CMPB-D-26-05600",
+  "decision_gate": {
+    "recommended_scope": "study2_classical_primary",
+    "include_study1": "optional_sensitivity_only",
+    "include_deep_models": false,
+    "include_legacy_imbalance": false,
+    "include_vc_theory": false,
+    "title_reframe": "Classical models converge on balanced multi-modal TCGA cancer classification under a leakage-aware evaluation"
+  },
+  "counts": {
+    "total": 17,
+    "reproduced": 1,
+    "qualified": 4,
+    "historical": 1,
+    "unsupported": 10,
+    "removed": 1
+  },
+  "claims": [
+    {
+      "id": "S2-classical-convergence",
+      "claim": "Four classical models converge at high held-out balanced accuracy on balanced TCGA Study 2.",
+      "status": "qualified",
+      "severity": "P0",
+      "evidence": {
+        "audited_test_ba": {
+          "LightGBM": 0.9720262096774194,
+          "XGBoost": 0.9800907258064516,
+          "RandomForest": 0.9720262096774194,
+          "LogisticRegression": 0.9841229838709677
+        },
+        "champion_by_cv": "XGBoost",
+        "note": "Train-only scaler; feature selection still global in pickles."
+      },
+      "action": "Retain as primary result with leakage caveats until step2/2b refactor."
+    },
+    {
+      "id": "S2-984-lightgbm",
+      "claim": "LightGBM test balanced accuracy 98.4%.",
+      "status": "qualified",
+      "severity": "P0",
+      "evidence": {
+        "original": 0.9841229838709677,
+        "audited_train_scaler_only": 0.9720262096774194,
+        "delta_pp": -1.21
+      },
+      "action": "Do not claim 98.4% as leakage-controlled. Prefer audited figure or LR 98.4% with disclosure."
+    },
+    {
+      "id": "S2-mlp-tabtransformer",
+      "claim": "MLP 93.6% and TabTransformer 91.6% on Study 2.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "pipeline": "src/pipeline/step4 trains only LGBM/XGB/RF/LR; no matching artifacts"
+      },
+      "action": "Remove from MS, tables, abstract, cover letter, highlights."
+    },
+    {
+      "id": "S2-design-dominates-architecture",
+      "claim": "Experimental design dominates model architecture.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "reason": "No controlled ablation holding architecture fixed while varying design factors; studies differ in panel/features/n/balancing."
+      },
+      "action": "Reframe title/thesis to classical-model convergence under balanced multi-modal design."
+    },
+    {
+      "id": "S2-imbalance-0.7pp",
+      "claim": "Imbalance stress test: 96.4% \u2192 95.7% (\u22120.7 pp).",
+      "status": "removed",
+      "severity": "P0",
+      "evidence": [
+        "Uses 1,200\u00d72,000 anonymous feature matrix, not Study 2's 1,248\u00d74,063 patient-linked features.",
+        "Natural-prevalence test is resampled from the balanced holdout with replacement for common classes.",
+        "np.random.choice is unseeded \u2192 non-reproducible.",
+        "Hard-coded prevalence approximations, not derived from a documented target population.",
+        "Balanced accuracy is largely prevalence-invariant; resampling changes case composition rather than testing prevalence shift cleanly."
+      ],
+      "action": "Retire. Optionally report audited prevalence-weighted recall with limitations."
+    },
+    {
+      "id": "S2-prevalence-reweight",
+      "claim": "Audited prevalence-weighted recall on Study 2 predictions.",
+      "status": "qualified",
+      "severity": "P1",
+      "evidence": {
+        "method": "prevalence_weighted_recall_on_same_predictions_no_resampling",
+        "natural_prevalence_used": {
+          "TCGA-BRCA": 0.3,
+          "TCGA-COAD": 0.12,
+          "TCGA-HNSC": 0.08,
+          "TCGA-LIHC": 0.03,
+          "TCGA-LUAD": 0.18,
+          "TCGA-LUSC": 0.1,
+          "TCGA-PRAD": 0.15,
+          "TCGA-STAD": 0.04
+        },
+        "normalized_weights": {
+          "TCGA-BRCA": 0.3,
+          "TCGA-COAD": 0.12,
+          "TCGA-HNSC": 0.08,
+          "TCGA-LIHC": 0.03,
+          "TCGA-LUAD": 0.18,
+          "TCGA-LUSC": 0.1,
+          "TCGA-PRAD": 0.15,
+          "TCGA-STAD": 0.04
+        },
+        "per_class_recall": {
+          "TCGA-BRCA": 1.0,
+          "TCGA-COAD": 1.0,
+          "TCGA-HNSC": 0.967741935483871,
+          "TCGA-LIHC": 0.9375,
+          "TCGA-LUAD": 0.967741935483871,
+          "TCGA-LUSC": 0.967741935483871,
+          "TCGA-PRAD": 1.0,
+          "TCGA-STAD": 1.0
+        },
+        "balanced_accuracy": 0.9800907258064516,
+        "prevalence_weighted_recall": 0.9865120967741936,
+        "delta_pp": 0.64,
+        "note": "This does not claim a new independent cohort. It reweights the same held-out predictions. The legacy 0.7 pp claim from real_tcga_large is retired."
+      },
+      "action": "May include as exploratory sensitivity, not as independent natural-cohort validation."
+    },
+    {
+      "id": "S2-shuffled-control",
+      "claim": "Shuffled-label negative control near chance.",
+      "status": "reproduced",
+      "severity": "P2",
+      "evidence": {
+        "test_balanced_accuracy": 0.1123991935483871,
+        "expected_chance": 0.125,
+        "note": "Labels shuffled on training set only; chance \u2248 12.5% for 8 classes."
+      },
+      "action": "Include as sanity check."
+    },
+    {
+      "id": "S1-824",
+      "claim": "Study 1 LightGBM+SMOTE 82.4% \u00b1 2.6% CV.",
+      "status": "qualified",
+      "severity": "P0",
+      "evidence": {
+        "original": {
+          "cv_mean_pct": 82.4,
+          "cv_std_pct": 2.6
+        },
+        "audited_full": {
+          "mean": 81.9,
+          "std": 2.3
+        },
+        "audited_drop_outcome": {
+          "mean": 81.9,
+          "std": 2.2
+        }
+      },
+      "action": "Retain only as sensitivity with proxy/outcome disclosures; prefer drop-outcome number."
+    },
+    {
+      "id": "S1-950-921",
+      "claim": "Study 1 95.0% \u00b1 5.4% and ICGC 92.1%.",
+      "status": "historical",
+      "severity": "P0",
+      "evidence": {
+        "note": "Original 158 IDs unreconstructible; not recovered under public pipeline."
+      },
+      "action": "Do not claim as current results."
+    },
+    {
+      "id": "S1-transformers",
+      "claim": "Genuine TabTransformer / 58M multimodal transformer in Study 1.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "code": "step4b uses MLPClassifier proxies"
+      },
+      "action": "Remove or relabel as exploratory MLP depth proxies."
+    },
+    {
+      "id": "S1-external-icgc-argo",
+      "claim": "External validation on ICGC ARGO multi-omics.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "actual": "legacy Xena hub; mutation-only + imputed methylation; 25% BA"
+      },
+      "action": "Describe as incomplete public transfer check, not ARGO multi-omics validation."
+    },
+    {
+      "id": "theory-vc-pac",
+      "claim": "VC/PAC sample-complexity bounds (3,800 / 240,000) and N_e* threshold.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "reason": "Arithmetic inconsistent by ~1000\u00d7; no empirical shattering artifacts."
+      },
+      "action": "Delete theory section or rewrite as qualitative non-quantitative discussion after review."
+    },
+    {
+      "id": "stats-paired-tests",
+      "claim": "Paired t-tests / Bonferroni / bootstrap CIs for deep models.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "reason": "No implementation or output in canonical pipelines."
+      },
+      "action": "Remove."
+    },
+    {
+      "id": "compute-15-60x",
+      "claim": "MLP/TabTransformer require 15\u00d7/60\u00d7 compute.",
+      "status": "unsupported",
+      "severity": "P1",
+      "evidence": {
+        "reason": "No Study 2 deep timing protocol or artifacts."
+      },
+      "action": "Remove."
+    },
+    {
+      "id": "figures-1-5",
+      "claim": "Figures 1\u20135 and graphical abstract support current claims.",
+      "status": "unsupported",
+      "severity": "P0",
+      "evidence": {
+        "reason": "Legacy images show 95%, R\u00b2=0.78, transformer curves, etc."
+      },
+      "action": "Regenerate or delete; do not caption-patch stale images."
+    },
+    {
+      "id": "shap-study1",
+      "claim": "Study 1 SHAP BRCA1 0.145 / TP53 0.132 waterfall.",
+      "status": "unsupported",
+      "severity": "P1",
+      "evidence": {
+        "reason": "No Study 1 SHAP pipeline/output."
+      },
+      "action": "Remove."
+    },
+    {
+      "id": "learning-curves",
+      "claim": "LightGBM 93% at n=75; transformers need >200.",
+      "status": "unsupported",
+      "severity": "P1",
+      "evidence": {
+        "reason": "No learning-curve artifact for reproduced cohort."
+      },
+      "action": "Remove."
+    }
+  ]
+}

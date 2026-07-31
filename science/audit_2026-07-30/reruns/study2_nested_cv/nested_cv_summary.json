@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-07-30T23:57:20.761927+00:00",
+  "protocol": "nested_cv_tier_a_strict_train_only_fs_scale_model_selection",
+  "n_patients": 1248,
+  "outer_folds": 5,
+  "repeats": 3,
+  "inner_folds": 3,
+  "top_n_per_modality": 2000,
+  "models": [
+    "LightGBM",
+    "XGBoost",
+    "RandomForest",
+    "LogisticRegression"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "elapsed_seconds": 2480.6342759132385,
+  "smoke": false,
+  "n_outer_scores": 15,
+  "outer_ba_mean": 0.973823924731183,
+  "outer_ba_std": 0.011202319083830382,
+  "outer_ba_ci95": [
+    0.9681547690851076,
+    0.9794930803772584
+  ],
+  "outer_ba_scores": [
+    0.9681199596774194,
+    0.9919354838709677,
+    0.9842489919354839,
+    0.967741935483871,
+    0.9759324596774194,
+    0.9601814516129032,
+    0.967741935483871,
+    0.9839969758064516,
+    0.9838709677419355,
+    0.967741935483871,
+    0.9880292338709677,
+    0.9758064516129032,
+    0.9760584677419355,
+    0.963835685483871,
+    0.952116935483871
+  ],
+  "champion_counts": {
+    "LogisticRegression": 9,
+    "XGBoost": 5,
+    "LightGBM": 1
+  },
+  "gene_jaccard_mean": 0.962074571116114,
+  "probe_jaccard_mean": 0.9421076075746213,
+  "classes": [
+    "TCGA-BRCA",
+    "TCGA-COAD",
+    "TCGA-HNSC",
+    "TCGA-LIHC",
+    "TCGA-LUAD",
+    "TCGA-LUSC",
+    "TCGA-PRAD",
+    "TCGA-STAD"
+  ],
+  "shuffled_label_control": {
+    "outer_ba_mean": 0.11769153225806453,
+    "outer_ba_std": 0.017874278373944938,
+    "outer_ba_scores": [
+      0.12752016129032256,
+      0.14415322580645162,
+      0.10798891129032258,
+      0.1084929435483871,
+      0.1003024193548387
+    ],
+    "expected_chance": 0.125
+  },
+  "continuity_locked_split": {
+    "note": "See data/real_model_results_leakage_free/ for single 80/20 continuity",
+    "path": "data/real_model_results_leakage_free/leakage_free_summary.json"
+  }
+}

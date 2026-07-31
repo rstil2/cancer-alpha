@@ -1,0 +1,5 @@
+Leakage-free nested evaluation of classical multi-modal TCGA classifiers.
+Train-only top-2000 gene/probe selection and scaling inside nested CV.
+Nested outer BA 97.4% ± 1.1% (5×3); locked-split models cluster ~97–99%.
+Unsupported Study 2 deep baselines and legacy −0.7 pp imbalance test omitted.
+Study 1 removed; focus is reproducible evaluation methodology.

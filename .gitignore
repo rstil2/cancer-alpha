@@ -203,6 +203,8 @@ science/audit_2026-07-30/**/*.pkl
 science/audit_2026-07-30/freeze/
 science/audit_2026-07-30/zenodo_staging/files/
 science/audit_2026-07-30/github_release_staging/
+science/audit_2026-07-30/reruns/logs/
+science/audit_2026-07-30/**/*.log
 paper-repository/
 reproducibility_package/
 manuscripts/reproducibility_package/

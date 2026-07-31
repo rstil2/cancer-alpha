@@ -1,19 +1,10 @@
-# Anticipated Reviewer Response (Draft)
+# Anticipated editor / reviewer questions (pre-submission prep)
 
 **Manuscript:** Experimental Design Dominates Model Architecture in Multi-Modal Cancer Classification  
-**Status:** DRAFT — do not submit until JBI invites revision  
-**Use:** Pre-written responses for likely reviewer themes; customize when real comments arrive.
+**Status:** Pre-submission draft aids — **not uploaded** with the first submission  
+**Use:** Talking points if Editorial Manager asks for a rebuttal later, or for self-checks before upload.
 
----
-
-## Cover letter (when submitting revision)
-
-Dear Editor,
-
-Thank you for the opportunity to revise our manuscript. We have addressed all reviewer and editor comments point-by-point. Major changes include expanded limitations on external validation, added ethics and author contribution statements, corrected administrative disclosures, softened clinical-deployment language, clarified the canonical reproduction pipeline, and added a planned imbalance-robustness analysis. We believe the revised manuscript is substantially strengthened.
-
-Sincerely,  
-R. Craig Stillwell, PhD
+**First-submission cover letter:** `CoverLetter_JBI_FIRST_SUBMISSION.docx` (not this file).
 
 ---
 
@@ -35,9 +26,9 @@ R. Craig Stillwell, PhD
 
 ## Anticipated Comment 3: Balanced subsampling inflates accuracy
 
-**Response:** Study 2 intentionally isolates the effect of experimental design (balance, leakage control, multi-modal integration) from architecture choice. We added §3.8 describing evaluation on naturally imbalanced TCGA test partitions (`imbalance_stress_test.py`). [Insert actual results when available.] We also note that Study 1 used naturally imbalanced data with SMOTE, bracketing both design choices.
+**Response:** Study 2 intentionally isolates the effect of experimental design (balance, leakage control, multi-modal integration) from architecture choice. We added §3.8 reporting an imbalance stress test (`experiments/imbalance_stress_test.py`): LightGBM trained on a balanced cohort and evaluated on a test partition matching natural TCGA prevalence (BRCA 30% … LIHC 3%). Balanced accuracy fell only 0.7 percentage points (96.4% → 95.7%); macro-F1 declined 6.5 percentage points, as expected for rare classes; weighted-F1 remained 93.9%. Confusion matrices are in Supplementary Figure S_imbalance. We also note that Study 1 used naturally imbalanced data with SMOTE, bracketing both design choices. (A separate feature-shuffle negative-control experiment was inconclusive and is not included.)
 
-**Manuscript changes:** New §3.8; Limitations §5.1.
+**Manuscript changes:** §3.8 with results + figure; Discussion paragraph on imbalance generalisation; Limitations §5.1.
 
 ---
 
@@ -81,10 +72,9 @@ R. Craig Stillwell, PhD
 
 ---
 
-## Checklist before uploading revision to JBI
+## Checklist before first upload (Editorial Manager)
 
-- [ ] Paste **actual** reviewer comments above each response
-- [ ] Run `imbalance_stress_test.py` and replace placeholder in §3.8
-- [ ] Highlight changes in revised docx (if journal requires tracked changes)
-- [ ] Verify all numbers against `supplementary/CANONICAL_RESULTS.md`
-- [ ] Upload only via JBI revision portal when invited
+- [ ] Confirm working MS is the file being uploaded
+- [x] Imbalance stress test results in §3.8 (+ figure + Discussion)
+- [ ] Decide Study 1 numbers (baseline vs reproduced) against `supplementary/CANONICAL_RESULTS.md`
+- [ ] Upload only via JBI Editorial Manager as a **new** submission

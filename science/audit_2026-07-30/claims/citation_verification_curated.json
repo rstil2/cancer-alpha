@@ -1,0 +1,512 @@
+{
+  "generated_at": "2026-07-30T22:45:11.238794+00:00",
+  "n": 37,
+  "verified_doi": 27,
+  "book_or_grey_no_doi": 5,
+  "needs_manual": 3,
+  "rejected_false_positive": 2,
+  "guidance": "Cite only verified_doi entries, or books/grey literature with ISBN/URL (book_or_grey_no_doi). Do not cite rejected_false_positive DOIs. Omit needs_manual until confirmed.",
+  "results": [
+    {
+      "index": 1,
+      "ref": "Kaplan J, et al. Scaling laws for neural language models. arXiv 2020;2001.08361.",
+      "query_title": "Scaling laws for neural language models",
+      "status": "verified_doi",
+      "verified_doi": "10.48550/arXiv.2001.08361",
+      "verified_title": "Scaling Laws for Neural Language Models",
+      "note": "arXiv DOI for Kaplan et al. scaling laws",
+      "issued": [
+        [
+          2020
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "ref": "Jumper J, et al. Highly accurate protein structure prediction with AlphaFold. Nature 2021;596:583-589.",
+      "query_title": "Highly accurate protein structure prediction with AlphaFold",
+      "status": "verified_doi",
+      "verified_doi": "10.1038/s41586-021-03819-2",
+      "verified_title": "Highly accurate protein structure prediction with AlphaFold",
+      "note": "AlphaFold Nature 2021",
+      "issued": [
+        [
+          2021,
+          7,
+          15
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "ref": "Hastie T, Tibshirani R, Friedman J. The Elements of Statistical Learning. 2nd ed. Springer, 2009.",
+      "query_title": "The Elements of Statistical Learning",
+      "status": "book_or_grey_no_doi",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Book: Hastie/Tibshirani/Friedman ESL 2ed Springer \u2014 cite ISBN, no single DOI required."
+    },
+    {
+      "index": 4,
+      "ref": "Bellman RE. Dynamic Programming. Princeton University Press, 1957.",
+      "query_title": "Dynamic Programming",
+      "status": "book_or_grey_no_doi",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Book: Bellman Dynamic Programming 1957 \u2014 prefer ISBN/OCLC; no DOI claimed. Automated match was a CRC Press chapter, not Bellman 1957 Princeton book."
+    },
+    {
+      "index": 5,
+      "ref": "Topol EJ. High-performance medicine: the convergence of human and artificial intelligence. Nat Med 2019;25:44-56.",
+      "query_title": "High-performance medicine: the convergence of human and artificial intelligence",
+      "status": "verified_doi",
+      "verified_doi": "10.1038/s41591-018-0300-7",
+      "verified_title": "High-performance medicine: the convergence of human and artificial intelligence",
+      "note": "Topol Nat Med 2019",
+      "issued": [
+        [
+          2019,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "ref": "Grinsztajn L, Oyallon E, Varoquaux G. Why do tree-based models still outperform deep learning on typical tabular data? NeurIPS 2022;35:507-520.",
+      "query_title": "Why do tree-based models still outperform deep learning on typical tabular data? NeurIPS 2022;35:507-520",
+      "status": "verified_doi",
+      "verified_doi": "10.48550/arXiv.2207.08815",
+      "verified_title": "Why do tree-based models still outperform deep learning on tabular data?",
+      "note": "Grinsztajn arXiv/NeurIPS family",
+      "issued": [
+        [
+          2022
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "ref": "Shwartz-Ziv R, Armon A. Tabular data: deep learning is not all you need. Inf Fusion 2022;81:84-90.",
+      "query_title": "Tabular data: deep learning is not all you need",
+      "status": "verified_doi",
+      "verified_doi": "10.1016/j.inffus.2021.11.011",
+      "verified_title": "Tabular data: Deep learning is not all you need",
+      "note": "Shwartz-Ziv Inf Fusion",
+      "issued": [
+        [
+          2022,
+          5
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "ref": "McElfresh D, et al. When do neural nets outperform boosted trees on tabular data? NeurIPS 2023;36.",
+      "query_title": "When do neural nets outperform boosted trees on tabular data? NeurIPS 2023;36",
+      "status": "verified_doi",
+      "verified_doi": "10.48550/arXiv.2305.02997",
+      "verified_title": "When Do Neural Nets Outperform Boosted Trees on Tabular Data?",
+      "note": "McElfresh arXiv",
+      "issued": [
+        [
+          2023
+        ]
+      ]
+    },
+    {
+      "index": 9,
+      "ref": "Chawla NV, Bowyer KW, Hall LO, Kegelmeyer WP. SMOTE: synthetic minority over-sampling technique. JAIR 2002;16:321-357.",
+      "query_title": "SMOTE: synthetic minority over-sampling technique",
+      "status": "verified_doi",
+      "verified_doi": "10.1613/jair.953",
+      "verified_title": "SMOTE: Synthetic Minority Over-sampling Technique",
+      "note": "SMOTE JAIR 2002 (live doi.org)",
+      "issued": [
+        [
+          2002,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 10,
+      "ref": "Lundberg SM, Lee SI. A unified approach to interpreting model predictions. NeurIPS 2017;30:4765-4774.",
+      "query_title": "A unified approach to interpreting model predictions",
+      "status": "verified_doi",
+      "verified_doi": "10.48550/arXiv.1705.07874",
+      "verified_title": "A Unified Approach to Interpreting Model Predictions",
+      "note": "SHAP arXiv",
+      "issued": [
+        [
+          2017
+        ]
+      ]
+    },
+    {
+      "index": 11,
+      "ref": "Ke G, et al. LightGBM: a highly efficient gradient boosting decision tree. NeurIPS 2017;30:3146-3154.",
+      "query_title": "LightGBM: a highly efficient gradient boosting decision tree",
+      "status": "verified_proceedings_url",
+      "verified_doi": null,
+      "verified_title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+      "note": "No DOI; verified via NeurIPS proceedings PDF and Microsoft Research publication page (2017)."
+    },
+    {
+      "index": 12,
+      "ref": "Chen T, Guestrin C. XGBoost: a scalable tree boosting system. KDD 2016:785-794.",
+      "query_title": "XGBoost: a scalable tree boosting system",
+      "status": "verified_doi",
+      "verified_doi": "10.1145/2939672.2939785",
+      "verified_title": "XGBoost",
+      "note": "XGBoost KDD 2016 (short citeproc title)",
+      "issued": [
+        [
+          2016,
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "index": 13,
+      "ref": "Vapnik VN. Statistical Learning Theory. Wiley, 1998.",
+      "query_title": "Statistical Learning Theory",
+      "status": "book_or_grey_no_doi",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Book: Vapnik Statistical Learning Theory 1998 Wiley."
+    },
+    {
+      "index": 14,
+      "ref": "Mohri M, Rostamizadeh A, Talwalkar A. Foundations of Machine Learning. 2nd ed. MIT Press, 2018.",
+      "query_title": "Foundations of Machine Learning",
+      "status": "book_or_grey_no_doi",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Book: Mohri et al. Foundations of Machine Learning 2ed MIT Press. Automated DOI was unrelated (svup ISBN dump), not Mohri MIT Press book."
+    },
+    {
+      "index": 15,
+      "ref": "Bartlett PL, Harvey N, Liaw C, Mehrabian A. Nearly-tight VC-dimension bounds for piecewise linear neural networks. JMLR 2019;20(63):1-17.",
+      "query_title": "Nearly-tight VC-dimension bounds for piecewise linear neural networks",
+      "status": "rejected_false_positive",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Automated DOI mismatched Bartlett JMLR 2019 VC-dimension paper."
+    },
+    {
+      "index": 16,
+      "ref": "Borisov V, et al. Deep neural networks and tabular data: a survey. IEEE Trans Neural Netw Learn Syst 2022;35(6):7499-7519.",
+      "query_title": "Deep neural networks and tabular data: a survey",
+      "status": "verified_doi",
+      "verified_doi": "10.1109/TNNLS.2022.3229161",
+      "verified_title": "Deep Neural Networks and Tabular Data: A Survey",
+      "note": "Borisov survey",
+      "issued": [
+        [
+          2024,
+          6
+        ]
+      ]
+    },
+    {
+      "index": 17,
+      "ref": "Miki Y, et al. A strong candidate for the breast and ovarian cancer susceptibility gene BRCA1. Science 1994;266:66-71.",
+      "query_title": "A strong candidate for the breast and ovarian cancer susceptibility gene BRCA1",
+      "status": "verified_doi",
+      "verified_doi": "10.1126/science.7545954",
+      "verified_title": "A Strong Candidate for the Breast and Ovarian Cancer Susceptibility Gene\n            <i>BRCA1</i>",
+      "note": "Miki BRCA1 Science 1994",
+      "issued": [
+        [
+          1994,
+          10,
+          7
+        ]
+      ]
+    },
+    {
+      "index": 18,
+      "ref": "Lane DP. p53, guardian of the genome. Nature 1992;358:15-16.",
+      "query_title": "Nature 1992;358:15-16",
+      "status": "verified_doi",
+      "verified_doi": "10.1038/358015a0",
+      "verified_title": "p53, guardian of the genome",
+      "note": "Lane p53 Nature 1992",
+      "issued": [
+        [
+          1992,
+          7
+        ]
+      ]
+    },
+    {
+      "index": 19,
+      "ref": "Lynch TJ, et al. Activating mutations in the epidermal growth factor receptor. N Engl J Med 2004;350:2129-2139.",
+      "query_title": "Activating mutations in the epidermal growth factor receptor",
+      "status": "verified_doi",
+      "verified_doi": "10.1056/NEJMoa040938",
+      "verified_title": "Activating Mutations in the Epidermal Growth Factor Receptor Underlying Responsiveness of Non\u2013Small-Cell Lung Cancer to Gefitinib",
+      "note": "Lynch EGFR NEJM 2004",
+      "issued": [
+        [
+          2004,
+          5,
+          20
+        ]
+      ]
+    },
+    {
+      "index": 20,
+      "ref": "Boycott KM, et al. International cooperation to enable diagnosis of all rare genetic diseases. AJHG 2017;100:695-705.",
+      "query_title": "International cooperation to enable diagnosis of all rare genetic diseases",
+      "status": "verified_doi",
+      "verified_doi": "10.1016/j.ajhg.2017.04.003",
+      "verified_title": "International Cooperation to Enable the Diagnosis of All Rare Genetic Diseases",
+      "note": "Boycott AJHG",
+      "issued": [
+        [
+          2017,
+          5
+        ]
+      ]
+    },
+    {
+      "index": 21,
+      "ref": "Roden DM, et al. Pharmacogenomics. Lancet 2019;394:521-532.",
+      "query_title": "Pharmacogenomics",
+      "status": "verified_doi",
+      "verified_doi": "10.1016/S0140-6736(19)31276-0",
+      "verified_title": "Pharmacogenomics",
+      "note": "Roden Lancet Pharmacogenomics",
+      "issued": [
+        [
+          2019,
+          8
+        ]
+      ]
+    },
+    {
+      "index": 22,
+      "ref": "Tsimberidou AM, et al. Review of precision cancer medicine. Cancer Treat Rev 2020;86:102019.",
+      "query_title": "Review of precision cancer medicine",
+      "status": "verified_doi",
+      "verified_doi": "10.1016/j.ctrv.2020.102019",
+      "verified_title": "Review of precision cancer medicine: Evolution of the treatment paradigm",
+      "note": "Tsimberidou Cancer Treat Rev",
+      "issued": [
+        [
+          2020,
+          6
+        ]
+      ]
+    },
+    {
+      "index": 23,
+      "ref": "Weinstein JN, et al. The Cancer Genome Atlas Pan-Cancer analysis project. Nat Genet 2013;45:1113-1120.",
+      "query_title": "The Cancer Genome Atlas Pan-Cancer analysis project",
+      "status": "verified_doi",
+      "verified_doi": "10.1038/ng.2764",
+      "verified_title": "The Cancer Genome Atlas Pan-Cancer analysis project",
+      "note": "Weinstein TCGA Nat Genet",
+      "issued": [
+        [
+          2013,
+          9,
+          26
+        ]
+      ]
+    },
+    {
+      "index": 24,
+      "ref": "Li Y, et al. A comprehensive genomic pan-cancer classification using TCGA gene expression data. BMC Genomics 2017;18:508.",
+      "query_title": "A comprehensive genomic pan-cancer classification using TCGA gene expression data",
+      "status": "verified_doi",
+      "verified_doi": "10.1186/s12864-017-3906-0",
+      "verified_title": "A comprehensive genomic pan-cancer classification using The Cancer Genome Atlas gene expression data",
+      "note": "Li BMC Genomics",
+      "issued": [
+        [
+          2017,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "index": 25,
+      "ref": "Mostavi M, Chiu YC, Huang Y, Chen Y. Convolutional neural network models for cancer type prediction based on genomic data. BMC Med Genomics 2020;13(Suppl 5):44.",
+      "query_title": "Convolutional neural network models for cancer type prediction based on genomic data",
+      "status": "verified_doi",
+      "verified_doi": "10.1186/s12920-020-0677-2",
+      "verified_title": "Convolutional neural network models for cancer type prediction based on gene expression",
+      "note": "Mostavi BMC Med Genomics",
+      "issued": [
+        [
+          2020,
+          4
+        ]
+      ]
+    },
+    {
+      "index": 26,
+      "ref": "Hoadley KA, et al. Cell-of-origin patterns dominate the molecular classification of 10,000 tumors from 33 types of cancer. Cell 2018;173:291-304.e6.",
+      "query_title": "Cell-of-origin patterns dominate the molecular classification of 10,000 tumors from 33 types of cancer",
+      "status": "verified_doi",
+      "verified_doi": "10.1016/j.cell.2018.03.022",
+      "verified_title": "Cell-of-Origin Patterns Dominate the Molecular Classification of 10,000 Tumors from 33 Types of Cancer",
+      "note": "Hoadley Cell",
+      "issued": [
+        [
+          2018,
+          4
+        ]
+      ]
+    },
+    {
+      "index": 27,
+      "ref": "Sondka Z, et al. The COSMIC Cancer Gene Census. Nat Rev Cancer 2018;18:696-705.",
+      "query_title": "The COSMIC Cancer Gene Census",
+      "status": "verified_doi",
+      "verified_doi": "10.1038/s41568-018-0060-1",
+      "verified_title": "The COSMIC Cancer Gene Census: describing genetic dysfunction across all human cancers",
+      "note": "Sondka Nat Rev Cancer",
+      "issued": [
+        [
+          2018,
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "index": 28,
+      "ref": "Akiba T, et al. Optuna: a next-generation hyperparameter optimization framework. KDD 2019:2623-2631.",
+      "query_title": "Optuna: a next-generation hyperparameter optimization framework",
+      "status": "verified_doi",
+      "verified_doi": "10.1145/3292500.3330701",
+      "verified_title": "Optuna",
+      "note": "Optuna KDD 2019 (short citeproc title)",
+      "issued": [
+        [
+          2019,
+          7,
+          25
+        ]
+      ]
+    },
+    {
+      "index": 29,
+      "ref": "Travis WD, et al. The 2015 WHO classification of lung tumors. J Thorac Oncol 2015;10:1243-1260.",
+      "query_title": "The 2015 WHO classification of lung tumors",
+      "status": "verified_doi",
+      "verified_doi": "10.1097/JTO.0000000000000630",
+      "verified_title": "The 2015 World Health Organization Classification of Lung Tumors",
+      "note": "Travis JTO 2015",
+      "issued": [
+        [
+          2015,
+          9
+        ]
+      ]
+    },
+    {
+      "index": 30,
+      "ref": "Breiman L. Random forests. Mach Learn 2001;45:5-32.",
+      "query_title": "Random forests",
+      "status": "verified_doi",
+      "verified_doi": "10.1023/A:1010933404324",
+      "verified_title": "Random Forests",
+      "note": "Breiman Random Forests",
+      "issued": [
+        [
+          2001,
+          10
+        ]
+      ]
+    },
+    {
+      "index": 31,
+      "ref": "Erickson N, et al. AutoGluon-Tabular: robust and accurate AutoML for structured data. arXiv 2020;2003.06505.",
+      "query_title": "AutoGluon-Tabular: robust and accurate AutoML for structured data",
+      "status": "needs_manual",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "No curated live DOI in this pass; omit or verify manually before citing."
+    },
+    {
+      "index": 32,
+      "ref": "Katzman JL, et al. DeepSurv: personalized treatment recommender system. BMC Med Res Methodol 2018;18:24.",
+      "query_title": "DeepSurv: personalized treatment recommender system",
+      "status": "verified_doi",
+      "verified_doi": "10.1186/s12874-018-0482-1",
+      "verified_title": "DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network",
+      "note": "DeepSurv",
+      "issued": [
+        [
+          2018,
+          2,
+          26
+        ]
+      ]
+    },
+    {
+      "index": 33,
+      "ref": "FDA. Proposed regulatory framework for AI/ML-based software as a medical device. FDA Discussion Paper, 2019.",
+      "query_title": "Proposed regulatory framework for AI/ML-based software as a medical device",
+      "status": "book_or_grey_no_doi",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Grey literature: FDA AI/ML SaMD discussion paper 2019 \u2014 cite FDA URL, not a journal DOI. Automated DOI was unrelated 2025 IJB PAS article, not FDA discussion paper."
+    },
+    {
+      "index": 34,
+      "ref": "Arik SO, Pfister T. TabNet: attentive interpretable tabular learning. AAAI 2021;35:6679-6687.",
+      "query_title": "TabNet: attentive interpretable tabular learning",
+      "status": "verified_doi",
+      "verified_doi": "10.1609/aaai.v35i8.16826",
+      "verified_title": "TabNet: Attentive Interpretable Tabular Learning",
+      "note": "TabNet AAAI 2021 (Crossref+doi.org)",
+      "issued": [
+        [
+          2021,
+          5,
+          18
+        ]
+      ]
+    },
+    {
+      "index": 35,
+      "ref": "Gorishniy Y, et al. Revisiting deep learning models for tabular data. NeurIPS 2021;34:18932-18943.",
+      "query_title": "Revisiting deep learning models for tabular data",
+      "status": "verified_doi",
+      "verified_doi": "10.48550/arXiv.2106.11959",
+      "verified_title": "Revisiting Deep Learning Models for Tabular Data",
+      "note": "Gorishniy arXiv",
+      "issued": [
+        [
+          2021
+        ]
+      ]
+    },
+    {
+      "index": 36,
+      "ref": "Somepalli G, et al. SAINT: improved neural networks for tabular data via row attention. arXiv 2021;2106.01342.",
+      "query_title": "SAINT: improved neural networks for tabular data via row attention",
+      "status": "needs_manual",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "No curated live DOI in this pass; omit or verify manually before citing."
+    },
+    {
+      "index": 37,
+      "ref": "Niyogi P, Girosi F, Poggio T. Incorporating prior information in machine learning by creating virtual examples. Proc IEEE 1998;86:2196-2209.",
+      "query_title": "Incorporating prior information in machine learning by creating virtual examples",
+      "status": "rejected_false_positive",
+      "verified_doi": null,
+      "verified_title": null,
+      "note": "Automated chapter DOI not confirmed as Niyogi/Girosi/Poggio 1998 Proc IEEE."
+    }
+  ]
+}

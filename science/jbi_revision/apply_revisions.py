@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Apply proactive revisions to JBI manuscript (working copy only).
+"""Apply proactive text revisions for the JBI first-submission working manuscript.
 
-Reads from submitted_snapshot/, writes to working/.
-Does NOT modify files in science/ root or submitted_snapshot/.
+Reads from submitted_snapshot/ (baseline draft only — not a journal receipt),
+writes to working/. Does NOT modify science/ root or the baseline snapshot.
+
+After running, also run: fill_imbalance_section.py && build_cover_letter.py
 """
 
 from __future__ import annotations
@@ -64,8 +66,9 @@ LIMITATIONS_NEW = (
     "with the TCGA training set. Study 2 reports performance on a held-out TCGA test split (n=250); "
     "independent external cohorts (e.g., CPTAC, additional ICGC projects) were not evaluated and are needed "
     "before clinical deployment claims. Study 2 used stratified subsampling to 156 patients per cancer type "
-    "(1,248 of 1,432 integrated samples); performance on the full imbalanced TCGA distribution may differ, "
-    "and imbalance-robustness analyses are planned (see Section 3.8). The two studies used slightly different "
+    "(1,248 of 1,432 integrated samples); an imbalance stress test (Section 3.8) that showed only a 0.7 "
+    "percentage-point drop in balanced accuracy under natural TCGA prevalence (96.4% → 95.7%), with a larger "
+    "macro-F1 drop (−6.5 pp) concentrated in rare classes. The two studies used slightly different "
     "cancer-type panels (Study 1 included KIRC; Study 2 included LUSC instead) and feature sets (110 vs 4,063 "
     "features), so they should be interpreted as complementary regimes rather than a single longitudinal cohort. "
     "Study 1 employed SMOTE synthetic oversampling; Study 2 did not—synthetic augmentation remains appropriate "
@@ -75,14 +78,25 @@ LIMITATIONS_NEW = (
     "additional modalities (histopathology imaging, clinical notes) remains unexplored."
 )
 
+# Canonical metrics from supplementary/imbalance_stress_test_results.json (2026-06-22).
+# Older Dec-2025 claim of 97.5% (+1.1%) is superseded. Exp 2 (negative control) excluded.
 IMBALANCE_METHODS = (
-    "3.8 Sensitivity to Class Imbalance (Study 2 related). To assess whether balanced "
-    "subsampling inflates performance, we trained LightGBM on a balanced cohort "
-    "(150 samples per cancer type, 2,000 features) and evaluated on (1) a stratified "
-    "balanced test set and (2) a test set resampled to natural TCGA prevalence "
-    "(BRCA 30%, LUAD 18%, PRAD 15%, COAD 12%, LUSC 10%, HNSC 8%, STAD 4%, LIHC 3%). "
-    "Balanced test balanced accuracy: 96.4%; imbalanced test: 95.7% (0.7 pp drop). "
-    "See imbalance_stress_test.py and supplementary/imbalance_stress_test_results.json."
+    "3.8 Sensitivity to Class Imbalance (Study 2). To assess whether Study 2's "
+    "balanced subsampling inflates performance relative to natural TCGA prevalence, "
+    "we trained LightGBM on a balanced cohort (150 samples per cancer type) and "
+    "evaluated on (1) a stratified balanced test set and (2) a test set resampled to "
+    "natural TCGA prevalence (BRCA 30%, LUAD 18%, PRAD 15%, COAD 12%, LUSC 10%, "
+    "HNSC 8%, STAD 4%, LIHC 3%; script: experiments/imbalance_stress_test.py). "
+    "Balanced test: balanced accuracy 96.4%, macro-F1 96.3%, weighted-F1 96.3%. "
+    "Imbalanced test: balanced accuracy 95.7%, macro-F1 89.8%, weighted-F1 93.9% "
+    "(Δ balanced accuracy −0.7 percentage points; Δ macro-F1 −6.5 percentage points). "
+    "The near-stable balanced accuracy under real-world prevalence indicates that "
+    "Study 2's high accuracy is not an artefact of perfect class balance; the larger "
+    "macro-F1 drop reflects expected difficulty on rare classes (STAD, LIHC). "
+    "Confusion matrices: science/jbi_revision/supplementary/"
+    "imbalance_stress_test_confusion_matrices.png. "
+    "After regenerating from snapshot, run fill_imbalance_section.py to embed the figure "
+    "and Discussion paragraph in the working docx."
 )
 
 

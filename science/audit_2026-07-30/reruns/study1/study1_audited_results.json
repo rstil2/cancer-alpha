@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-07-30T19:50:15.842806+00:00",
+  "n_samples": 158,
+  "n_features_original": 110,
+  "n_features_no_outcome": 105,
+  "dropped_outcome_features": [
+    "clin_vital",
+    "clin_days_to_death",
+    "clin_days_to_last_followup",
+    "clin_tumor_status",
+    "clin_neoplasm"
+  ],
+  "proxy_flags": {
+    "fragmentomics_are_cn_proxies": true,
+    "icgc_features_are_tcga_expression_proxies": true,
+    "clinical_includes_outcome_fields_in_original": [
+      "clin_vital",
+      "clin_days_to_death",
+      "clin_days_to_last_followup",
+      "clin_tumor_status",
+      "clin_neoplasm"
+    ]
+  },
+  "original_artifact": {
+    "cv_mean_pct": 82.4,
+    "cv_std_pct": 2.6
+  },
+  "audited": {
+    "full_110": {
+      "label": "full_110_fold_local_impute",
+      "cv_run_means": [
+        0.8387499999999999,
+        0.8132738095238095,
+        0.8464285714285715,
+        0.8214285714285714,
+        0.795595238095238,
+        0.8157738095238095,
+        0.8014285714285714,
+        0.8576785714285714,
+        0.8064285714285715,
+        0.7891071428571429
+      ],
+      "cv_mean": 0.8185892857142857,
+      "cv_std_of_run_means": 0.02259299617141365,
+      "cv_mean_pct": 81.9,
+      "cv_std_pct": 2.3,
+      "fold_level_mean": 0.8185892857142858,
+      "fold_level_std": 0.06884545133637646,
+      "n_folds_total": 50,
+      "use_smote": true
+    },
+    "drop_outcome_clinical": {
+      "label": "drop_outcome_clinical",
+      "cv_run_means": [
+        0.8387499999999999,
+        0.8132738095238095,
+        0.8464285714285715,
+        0.8214285714285714,
+        0.8041666666666666,
+        0.8157738095238095,
+        0.8014285714285714,
+        0.8576785714285714,
+        0.8064285714285715,
+        0.7891071428571429
+      ],
+      "cv_mean": 0.8194464285714286,
+      "cv_std_of_run_means": 0.021771362585653174,
+      "cv_mean_pct": 81.9,
+      "cv_std_pct": 2.2,
+      "fold_level_mean": 0.8194464285714287,
+      "fold_level_std": 0.06975483784318502,
+      "n_folds_total": 50,
+      "use_smote": true
+    },
+    "drop_outcome_no_smote": {
+      "label": "drop_outcome_no_smote",
+      "cv_run_means": [
+        0.8076785714285715,
+        0.7555952380952382,
+        0.8176785714285714,
+        0.778095238095238,
+        0.8276785714285715,
+        0.7982738095238096,
+        0.8066666666666666,
+        0.8339285714285716,
+        0.7716666666666667,
+        0.8132738095238097
+      ],
+      "cv_mean": 0.8010535714285714,
+      "cv_std_of_run_means": 0.025288646868324924,
+      "cv_mean_pct": 80.1,
+      "cv_std_pct": 2.5,
+      "fold_level_mean": 0.8010535714285713,
+      "fold_level_std": 0.06260407163172162,
+      "n_folds_total": 50,
+      "use_smote": false
+    }
+  },
+  "interpretation": [
+    "Original 82.4% used cohort-wide median imputation before CV.",
+    "Outcome clinical fields (vital status, days_to_death, follow-up, tumor status, neoplasm) removed in audited runs.",
+    "Fragmentomics and ICGC-named blocks remain proxies; do not claim authentic cfDNA or ARGO multi-omics.",
+    "Historical 95.0%/92.1% remain unreproduced."
+  ]
+}

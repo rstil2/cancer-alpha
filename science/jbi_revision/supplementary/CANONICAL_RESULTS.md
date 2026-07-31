@@ -1,17 +1,20 @@
 # Canonical Results — Single Source of Truth
 
-Use these numbers in **GitHub, reviewer responses, and revision drafts** (`working/`).  
+Use these numbers in **GitHub, CMPB submission drafts, and public docs**.  
 **Do not cite legacy README values (4,913 samples, 96.5%, 97.6%) unless marked historical.**
 
 | Artifact | Role |
 |----------|------|
-| `submitted_snapshot/Combined_Manuscript_JBI.pdf` | **Frozen** — what JBI received 2026-06-21. Do not edit. |
-| `working/Combined_Manuscript_JBI_REVISED.docx` | Editable revision draft when invited. |
-| This file + `docs/CANONICAL.md` | Numbers that must match `src/pipeline/` outputs. |
+| `science/cmpb_submission/Combined_Manuscript_CMPB.docx` | **Current first-submission manuscript** (CMPB, $0 subscription) |
+| `jbi_revision/submitted_snapshot/` | Historical baseline draft only (not submitted to JBI) |
+| `jbi_revision/working/Combined_Manuscript_JBI_REVISED.docx` | Prior JBI-targeted working copy (superseded for submit) |
+| This file + `docs/CANONICAL.md` | Numbers that must match `src/pipeline/` / `src/pipeline_study1/` |
+
+**Venue (locked):** *Computer Methods and Programs in Biomedicine* — Elsevier hybrid, choose **subscription** at acceptance (**$0 APC**). Do not select Gold OA unless funding appears.
 
 ---
 
-## Study 2 (large balanced) — canonical pipeline
+## Study 2 (large balanced) — PRIMARY RESULT (canonical pipeline)
 
 **Verified:** `data/real_model_results/model_results.json` (2026-03-08)
 
@@ -37,62 +40,43 @@ Use these numbers in **GitHub, reviewer responses, and revision drafts** (`worki
 | XGBoost | 96.8% ± 0.7% | 98.0% |
 | Random Forest | 96.0% ± 0.3% | 97.2% |
 
-### Study 2 — per-class (LightGBM test set)
+### Study 2 — imbalance stress test (canonical for §3.8)
 
-| Type | Precision | Recall | Notes |
-|------|-----------|--------|-------|
-| BRCA | 100% | 100% | |
-| COAD | 100% | 100% | |
-| PRAD | 100% | 100% | |
-| STAD | 100% | 100% | |
-| LUAD | 100% | 97.4% | |
-| HNSC | 96.8% | 96.8% | |
-| LIHC | 100% | 93.8% | |
-| LUSC | 91.2% | 100% | Most confusions with squamous types |
+| Test set | Balanced accuracy | Macro-F1 | Weighted-F1 |
+|----------|-------------------|----------|-------------|
+| Balanced | 96.4% | 96.3% | 96.3% |
+| Natural TCGA prevalence | 95.7% | 89.8% | 93.9% |
+| Δ | −0.7 pp | −6.5 pp | −2.4 pp |
+
+Source: `experiments/results/imbalance_stress_test_results.json` (2026-06-22). Do **not** cite the superseded Dec-2025 97.5% claim.
 
 ---
 
-## Study 1 (small-n) — submitted vs reproduced
+## Study 1 (small-n) — SENSITIVITY ONLY (reproduced pipeline)
 
-Study 1 has **two rows** in the canonical record. Only one should appear in a given document.
+**CMPB manuscript uses Section B only.** Section A is historical and must not appear as a current claim.
 
-### A. Submitted manuscript (frozen 2026-06-21)
-
-*What JBI reviewers see today. Do not change `submitted_snapshot/`.*
+### A. Historical baseline draft (2026-06-21) — DO NOT USE IN CMPB MS
 
 | Parameter | Value |
 |-----------|-------|
-| Samples | 158 real TCGA |
-| Features | 110 (6 modalities) |
-| Cancer types | 8 (includes **KIRC**, not LUSC) |
-| Imbalance handling | SMOTE (k=4) |
-| Architectures compared | 12 |
-| Champion | LightGBM + SMOTE |
-| Balanced accuracy | **95.0% ± 5.4%** |
-| Multi-modal transformer | 83.2% ± 6.8% |
-| Complexity–accuracy R² | 0.78 (p < 0.001) |
-| External validation | ICGC ARGO, n=76, **92.1% ± 6.8%** (no retraining) |
+| Balanced accuracy | 95.0% ± 5.4% |
+| External ICGC ARGO | 92.1% ± 6.8% |
+| Complexity–accuracy R² | 0.78 |
 
-### B. Reproduced pipeline (2026-06-23)
-
-*What `src/pipeline_study1/` produces from `data/production_tcga/`.*
+### B. Reproduced pipeline (2026-06-23) — USE THESE
 
 **Pipeline:** `src/pipeline_study1/run_all.py`  
-**Primary outputs:** `data/study1_results/model_results.json`, `external_validation_results.json`, `data/icgc_argo/features_110.pkl`
+**Outputs:** `data/study1_results/model_results.json`, `external_validation_results.json`
 
 | Parameter | Value |
 |-----------|-------|
-| Samples | 158 (class targets in `config.TARGET_CLASS_COUNTS`) |
-| Cohort selection | Deterministic by modality completeness; IDs in `canonical_patient_manifest.json` |
-| Legacy 158 barcode list | **Not found** — see `cohort_lineage_report.json` |
-| Features | 110; fragmentomics = CN proxies; ICGC block = expression gene proxies on TCGA |
+| Samples | 158 |
+| Features | 110 |
 | LightGBM + SMOTE CV | **82.4% ± 2.6%** (10 runs × 5-fold) |
-| TCGA held-out external | **83.7%** balanced accuracy (n=68; BRCA/LUAD/COAD/PRAD; no retrain) |
-| ICGC Xena external | **25.0%** balanced accuracy (n=76; non-US projects; mutation real, methylation imputed, no expression on hub) |
-| 12-model benchmark | Re-run `step4b_benchmark_architectures.py` after cohort pin (stale JSON may predate step 3) |
-| Complexity–accuracy R² (reproduced) | ~0.03 (p ≈ 0.6) — **does not reproduce MS claim** |
-
-**Revision guidance:** If JBI invites revision, replace Study 1 headline numbers in `working/` with section B **or** add a limitations paragraph that reproduced CV is ~82% and ICGC partial validation is ~25% until DACO-backed ARGO harmonization is complete. Do **not** silently equate A and B.
+| TCGA held-out external | **83.7%** balanced accuracy (n=68) |
+| ICGC Xena partial | **25.0%** — incomplete modalities; **not a primary claim** |
+| Complexity–accuracy R² (reproduced) | ~0.03 — **do not claim R²=0.78** |
 
 ---
 
@@ -105,31 +89,27 @@ Study 1 has **two rows** in the canonical record. Only one should appear in a gi
 
 ---
 
-## Numbers that must NOT appear in revised text (unless marked historical)
+## Numbers that must NOT appear in CMPB text (unless marked historical)
 
 | Wrong / stale | Use instead |
 |---------------|-------------|
 | 4,913 samples | 1,248 (Study 2) or 158 (Study 1) |
-| 1,200 samples | 1,248 |
 | 96.5% / 97.6% / 95.33% | 98.4% (Study 2 test) |
-| 95.0% Study 1 as “reproduced” | 82.4% CV from `pipeline_study1` **or** label as submitted-only |
-| 92.1% ICGC as “reproduced” | 25.0% partial Xena **or** label as submitted-only |
-| 270 features | 4,063 (Study 2) or 110 (Study 1) |
+| 95.0% Study 1 | **82.4% ± 2.6%** CV |
+| 92.1% ICGC as current claim | Mention only as retired estimate; use **83.7%** TCGA held-out |
+| R² = 0.78 (Study 1) | Do not claim; Study 2 carries architecture comparison |
+| 97.5% imbalance test | **95.7%** (2026-06-22 re-run) |
+| Exp 2 feature-shuffle / pathway negative control | **Do not include** (inconclusive; not an earlier Exp 1) |
+| Historical Study 1 12-model table (95.0% ± 5.4%, …) | Table 1 = reproduced LightGBM CV + held-out checks only |
 | Transformer as champion | LightGBM (or LR tied at 98.4%) |
-| “Zero synthetic” globally | SMOTE in Study 1 only |
-| R² = 0.78 (Study 1 complexity) | Reproduced ~0.03 unless step4b re-run shows otherwise |
 
 ---
 
-## Repository map (what reviewers should run)
+## Repository map
 
 | Purpose | Path |
 |---------|------|
-| **Manuscript Study 2 reproduction** | `src/pipeline/` |
-| Study 2 outputs | `data/real_model_results/` |
+| **Study 2 reproduction** | `src/pipeline/` |
 | **Study 1 reproduction** | `src/pipeline_study1/` |
-| Study 1 outputs | `data/study1_results/`, `data/icgc_argo/` |
 | Imbalance robustness | `experiments/imbalance_stress_test.py` |
-| Frozen submitted PDF | `science/jbi_revision/submitted_snapshot/Combined_Manuscript_JBI.pdf` |
-| Editable revision draft | `science/jbi_revision/working/Combined_Manuscript_JBI_REVISED.docx` |
-| Demo (NOT manuscript data) | `demo/` |
+| **CMPB upload package** | `science/cmpb_submission/` |

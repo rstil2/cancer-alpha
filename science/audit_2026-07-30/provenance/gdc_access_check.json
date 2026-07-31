@@ -1,0 +1,733 @@
+{
+  "generated_at": "2026-07-30T23:23:16.311467+00:00",
+  "n_unique_source_files": 8853,
+  "n_queried": 120,
+  "access_counts": {
+    "open": 120
+  },
+  "n_errors": 0,
+  "controlled_files": [],
+  "release_recommendation": "publish_derived_matrices",
+  "results": [
+    {
+      "file_id": "b815048a-2698-4199-bf47-39a78757cbfd",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "7f27aa88-e674-48a8-8dd5-7be344f41b0b",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "0af62678-02f9-40a8-ac09-f72d0aa3ad3a",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "a3a53248-6292-412e-be21-28d6f8dc9a74",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "f31f1008-cde3-4ca6-8864-8b1e7efbb856",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "7049a382-73c5-4bc1-8fdb-99f75b45cb17",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "03d18286-1038-4c0c-9c05-d1269e280250",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "4c46a463-f0e3-4e19-ad95-5dab0231d1c6",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "b41c1914-0771-4d0a-b56e-41f712e65bf9",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "5f97704c-a753-4b8c-bb00-698f9e594d03",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "5cbb4d1e-10f5-447f-b1e0-18b45c86bb98",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "b3eb0ef4-66e8-48df-9acc-fd252dc2ac61",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "42a3355a-6675-40ab-aa14-574ca369febd",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "01d414a2-2b77-41e8-8622-98b277f5dc85",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "5dad89d3-a15a-4dcd-9b91-77f824f343bf",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "b7e5d610-758f-4762-8ee1-c7913af83aa0",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "e20d0db7-984a-4bcf-9f1e-54ec63d55a2f",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "7fa9ad2e-67a7-449f-be73-9e18dc46b529",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "ac2c8fb2-a069-41ef-9daa-b10faf870149",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "9a82faa3-37c0-4951-ac43-2c04f2bbf437",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "4b8994c3-c922-4929-9ffd-eb47a6193a68",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "7c134e70-c906-42f8-8169-a6281ece4bf0",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "3b9e620f-a661-4a1d-ac46-ab4c56a4b241",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "404b3699-4707-49aa-b0d2-a0999bbd48e6",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "cf089a52-2196-422d-affa-a5f434edd134",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "3cd0cf7e-61d9-4c04-b0c7-92e525d82f29",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "218eb2f2-24b1-4e41-9071-26ed97a2edc1",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "4b167e70-e4e6-47f7-9fe9-11cf20f0d442",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "20bce22d-ac03-4799-83d4-02d68f3b11a8",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "79a6beab-c0ad-41b1-b264-e8869e284b26",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "7acd7331-19ee-4160-9bed-f23663032491",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "6e39a119-b4a1-4eb5-95bb-e53645a7061a",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "9055c145-8bca-4056-b43e-7899539333f6",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "76d94448-4fd0-4476-af15-3c845d70851d",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "ac55bde0-199a-410d-8127-e2ac2a320e2b",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "cab5b00a-9cf2-4e1f-b2f3-93d27b73631e",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "8b82a7e4-24e9-46c2-aab3-a623142b5dc9",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "36206a4c-bd10-43c1-b8f5-8f2d30261208",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "618c52c2-f68d-489c-b1d8-bbd199ca09af",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "a570b2ac-a4ea-439f-a90b-39b84fd4cae0",
+      "data_type": "expression",
+      "access": "open",
+      "gdc_data_type": "Gene Expression Quantification"
+    },
+    {
+      "file_id": "96f56c8d-b02c-4d98-bf08-5939627d2e03",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "6197b8b8-0cf4-4fa8-82ae-69c262f31714",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "c064182e-e55e-4e6b-aed5-be345e6ac6be",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "9090c0b7-b361-48e6-9608-ae92c0435673",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "c329acc8-6619-4f6b-ab2e-79bec069309c",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "7b214c64-6912-46e1-97f2-512b6a9f9dd9",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "9d70fa05-3a02-4674-8de3-f2bdb0896ea0",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "96d3ffe9-2141-45cc-829f-c4f99f6c9050",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "6ae0dd36-1916-4eb9-a391-2987b044d337",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "467bf9a7-9cf8-4e53-a6d8-7a6cd382216f",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "325d74a8-a11e-45c7-ae03-f8db720de64a",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "daeb0a93-44d2-47fe-9883-97c0bfd53ce7",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "8fb4064d-5e55-4ace-8e64-5b1cd03fd2a9",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "b4d57107-2b1a-4947-a121-2fcbfac651dc",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "4e770aab-02be-43ca-b222-85034b872dc7",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "7d03c379-0a9e-455c-aeaa-8cc540ee43c4",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "40f72904-fe52-4686-9a23-1811689322b0",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "c19c4e6c-8a1d-41e0-b12a-b0ecd04f9748",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "3e153723-1c5f-46a0-9753-c432b6a95098",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "51e6c3ec-2dd5-4b0c-8811-0edc6c71c82a",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "c159bded-3212-44c3-bdb5-3027c865edc7",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "b2a6f7b9-fe6f-4195-81b9-bdf134e41110",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "12ca1028-436e-40bf-b295-7641ceff4828",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "04e4232b-b56f-47aa-b9fa-b32754b449af",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "e8b39635-4284-431d-87d8-27fb0bafa22a",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "4de0d4af-a399-4b1f-aef9-5ebdd48da3be",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "5bd0f44b-7927-4041-b4df-76d7e91dc588",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "5a4de560-a00c-4d43-b290-36933fdfe64f",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "f87e2255-988e-46b0-9693-da6cdbc096c7",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "42050b67-4526-4efe-9a78-91d320e5565c",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "154aef8a-557f-48e1-b4d5-ec71a99a2dcf",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "40c9613f-9beb-4a70-b01c-e866a7def7f5",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "1cdcdfa3-25a3-4aae-a11e-fcba71b7bc74",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "834070be-fed6-44d7-8466-d1d8c30b0548",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "6d9c5804-d4e5-45ee-b4b1-3f850f313522",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "f320378a-1aa5-4476-9897-d764804357c3",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "49ec8113-32df-4ba9-83f7-f0f0e4ab4220",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "4107b84b-f298-4c23-9573-553921fbe656",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "4bd34b85-c2c5-40cb-9609-ad6084a2cea6",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "9f5be7da-f674-4dcb-b40f-cbaee6f82ec9",
+      "data_type": "methylation",
+      "access": "open",
+      "gdc_data_type": "Methylation Beta Value"
+    },
+    {
+      "file_id": "0744f9e9-7a27-4ffd-bb4a-7049b84106bd",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "6c3de7e7-9e61-41f9-9f57-ebe50d6d8875",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "1b75bb27-7629-47da-bf57-236e8aca626f",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "1d11a778-fd7f-4df7-8392-278770ae2ddf",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "d216fef4-38af-426d-b451-a7b071d3e55f",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "9e71d64e-cc0e-46d6-b710-694ee17d6ab7",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "21030d58-debe-42aa-b940-e26994487097",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "fbbecbfe-acb3-40c3-8f55-b62ec79f3024",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "c55bd532-2a60-4066-9be0-5f6d1e54cb05",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "892c4ec1-472b-4940-a480-7101a06d0e3c",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "9b4f754a-425c-4ace-bb5a-46ba8a4a0dfd",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "04b3a01b-7a45-4cd4-8241-8f8d23407498",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "0b263579-05f0-4fc7-9321-ef3213367632",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "e92046d6-8d18-4721-8ec5-16638b1e3e4a",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "0ab3b1d5-6990-4918-9cfb-77e3a749d199",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "0257a62b-b79b-4adc-8162-eb0449867a66",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "449a1da1-8c69-42e5-9d50-0779e902756c",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "d427a6b4-e29d-42cf-8e95-de93b5000c4f",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "4cc8d95b-ac27-46bc-b32f-7d6b9a29d211",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "a066b306-49fe-47c4-a19f-f86f40ada4d5",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "2e871adf-1869-42a0-a2d5-ef1f6679df9d",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "c3cc60c0-f902-4da8-b5fe-282004a710b0",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "46b86010-698f-4bdf-ad39-94668dadfffd",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "6069a279-376c-4cc6-ba15-5e9d121c5a15",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "b203e821-6ae8-4d70-87bd-89758969f624",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "c39902ac-2215-4d12-8214-3c801c3b5453",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "7cb9e76f-3d9d-4b72-be22-ac546d29adae",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "94654125-5390-4d38-9c65-93c24c8268ce",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "f9588875-a849-4a35-a90d-d96d402c3a88",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "ff591403-2ffa-4fa8-b133-8e3113ce8fa4",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "e2c40317-5fca-4a26-b241-99b821c796cc",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "e5c91e83-ea12-440d-a64c-0536b76fc20a",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "697c5b95-eb8c-4cff-ad66-f5c4f2648c4e",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "aabf0f70-96e4-4663-8bc3-87fb3a449c88",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "381cc3d3-808d-4b45-a160-6c741eefa1f0",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "4a2ba4b3-6df9-4bd4-819b-9839a3002046",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "0ba7dbf0-2634-4340-8d26-f182c3665a7d",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "63830a75-60b3-4eb7-a1f3-808b1b4f8f9e",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "cd5b5bb7-4e91-4c25-803c-6184dacb930b",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    },
+    {
+      "file_id": "67889816-6feb-4632-b375-8017114fb8c7",
+      "data_type": "mutations",
+      "access": "open",
+      "gdc_data_type": "Masked Somatic Mutation"
+    }
+  ]
+}

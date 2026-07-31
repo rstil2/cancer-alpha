@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-07-30T22:51:21.857479+00:00",
+  "title": "Oncura / cancer-alpha audited Study 1\u20132 artifacts (CMPB rebuild)",
+  "related_manuscript": "Withdrawn CMPB-D-26-05600; rebuilt audited package",
+  "creators": [
+    {
+      "name": "Stillwell, R. Craig",
+      "affiliation": "Independent Scholar"
+    }
+  ],
+  "license": "CC-BY-4.0 for documentation; TCGA data remain under original access terms",
+  "staged_files": [
+    "files/real_model_results__model_results.json",
+    "files/real_model_results__dataset_info.json",
+    "files/real_model_results__feature_names.json",
+    "files/real_model_results__expression_gene_names.csv",
+    "files/real_model_results__methylation_probe_names.csv",
+    "files/real_model_results__expression_metadata.csv",
+    "files/study1_results__model_results.json",
+    "files/study1_results__canonical_patient_manifest.json",
+    "files/study1_results__dataset_info.json",
+    "files/study1_results__labels.csv",
+    "files/study1_results__external_validation_results.json",
+    "files/study2__leakage_aware_results.json",
+    "files/study2__predictions.json",
+    "files/study2__train_patient_ids.json",
+    "files/study2__test_patient_ids.json",
+    "files/study2_leakage_free__leakage_free_summary.json",
+    "files/study2_leakage_free__predictions.json",
+    "files/study2_leakage_free__train_patient_ids.json",
+    "files/study2_leakage_free__test_patient_ids.json",
+    "files/study2_leakage_free__STUDY2_LEAKAGE_FREE.md",
+    "files/study1__study1_audited_results.json",
+    "files/claims__claim_registry.json",
+    "files/claims__citation_verification_curated.json",
+    "files/SHA256SUMS.txt",
+    "files/AUDIT_REPORT.md",
+    "files/real_model_results_leakage_free__leakage_free_summary.json",
+    "files/real_model_results_leakage_free__selected_genes.json",
+    "files/real_model_results_leakage_free__selected_probes.json",
+    "files/requirements-pipeline.txt"
+  ],
+  "large_matrices_to_attach": [
+    {
+      "path": "data/real_model_results/expression_features_wide.pkl",
+      "bytes": 276804146,
+      "sha256": "f8c875be0015214705305efd6ac79054981ddae7ce741e95c5f8ebbfd913a281",
+      "staging_note": "Hash recorded; copy into Zenodo upload set at deposit time."
+    },
+    {
+      "path": "data/real_model_results/methylation_features_wide.pkl",
+      "bytes": 162972292,
+      "sha256": "1ca79276ac8dfcf6cbc8efb68e808c56bf72fad467fca8a684f3904423656c5e",
+      "staging_note": "Hash recorded; copy into Zenodo upload set at deposit time."
+    },
+    {
+      "path": "data/real_model_results/expression_features.pkl",
+      "bytes": 27813044,
+      "sha256": "8ad0127661e1d61947106f6f8a556b90aac17d1c3159b6dfe64498844c4c9e33",
+      "staging_note": "Hash recorded; copy into Zenodo upload set at deposit time."
+    },
+    {
+      "path": "data/real_model_results/methylation_features.pkl",
+      "bytes": 27622327,
+      "sha256": "11a2cf1229d547da9ee14b3426390329f5828038fa46ae6dbf7ac5e75e2cf816",
+      "staging_note": "Hash recorded; copy into Zenodo upload set at deposit time."
+    },
+    {
+      "path": "data/real_model_results/mutation_features.pkl",
+      "bytes": 469228,
+      "sha256": "29b3bdbf729dcd0b9ac10e2b800394a9026bf612ce9a007a3dc2a23c025e939f",
+      "staging_note": "Hash recorded; copy into Zenodo upload set at deposit time."
+    },
+    {
+      "path": "data/study1_results/features_110.pkl",
+      "bytes": 148846,
+      "sha256": "e2ff0d780d1a5772b19e11f7c6feaffebcf037bf33807011f7ba1f4f9efaa2b7",
+      "staging_note": "Hash recorded; copy into Zenodo upload set at deposit time."
+    }
+  ],
+  "upload_checklist": [
+    "Attach large_matrices_to_attach pickles",
+    "Upload SHA256SUMS.txt",
+    "Link GitHub commit hash after push",
+    "Do not include reproducibility_package/ or manuscripts/zenodo/ 96.5% materials"
+  ]
+}

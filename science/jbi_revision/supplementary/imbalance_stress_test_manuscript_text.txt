@@ -1,17 +1,17 @@
-
 ### Robustness to Class Imbalance (Imbalance Stress Test)
 
-To address concerns that our balanced experimental design might artificially inflate performance, 
-we conducted a stress test evaluating model robustness under real-world class imbalance. We trained 
-our model on the balanced dataset (150 samples per cancer type) and tested on a resampled test set 
-matching natural TCGA cancer type prevalence (BRCA: 30%, LUAD: 18%, PRAD: 15%, COAD: 12%, 
-LUSC: 10%, HNSC: 8%, STAD: 4%, LIHC: 3%).
+To address concerns that balanced experimental design might artificially inflate
+performance, we trained LightGBM on a balanced cohort (150 samples per cancer type)
+and evaluated on (1) a stratified balanced test set and (2) a test set resampled to
+natural TCGA prevalence (BRCA 30%, LUAD 18%, PRAD 15%, COAD 12%, LUSC 10%, HNSC 8%,
+STAD 4%, LIHC 3%).
 
-**Results:**
-- Balanced test set: 96.4% balanced accuracy, 96.3% macro-F1
-- Imbalanced test set: 95.7% balanced accuracy, 89.8% macro-F1
-- Performance drop: 0.7% (0.7%)
+| Test Distribution | Balanced Accuracy | Macro-F1 | Weighted-F1 |
+|-------------------|-------------------|----------|-------------|
+| Balanced (equal class sizes) | 96.4% | 96.3% | 96.3% |
+| Imbalanced (natural prevalence) | 95.7% | 89.8% | 93.9% |
+| Change | −0.7 pp | −6.5 pp | −2.4 pp |
 
-The minimal performance degradation (0.7% balanced accuracy drop) 
-demonstrates that our model maintains robust performance under real-world class imbalance, 
-validating that the balanced experimental design does not artificially inflate performance metrics.
+Source: science/jbi_revision/supplementary/imbalance_stress_test_results.json (2026-06-22 re-run).
+The Dec-2025 draft claim of 97.5% (+1.1%) is superseded by this reproducible re-run.
+Experiment 2 (feature-shuffle negative control) remains excluded from the manuscript.
