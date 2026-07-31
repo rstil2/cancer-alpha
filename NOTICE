@@ -1,0 +1,42 @@
+# NOTICE
+
+cancer-alpha / Oncura research pipelines
+Copyright 2025-2026 R. Craig Stillwell
+
+This product includes software developed for audited multi-modal TCGA
+cancer classification experiments.
+
+## Licensing
+
+- Source code under `src/pipeline/` and `src/pipeline_study1/` is licensed
+  under the Apache License, Version 2.0 (see `LICENSE`).
+- Documentation and audited manuscript text under `docs/` and
+  `science/audit_2026-07-30/` are licensed under Creative Commons
+  Attribution 4.0 International (CC BY 4.0), unless a file states otherwise.
+- Derived open-access TCGA feature matrices distributed as GitHub Release
+  assets, when published, are provided under CC BY 4.0 with the attribution
+  requirements below.
+
+## Patent status
+
+Provisional patent application No. 63/847,316 has lapsed. No patent is in
+force for this work. Prior LICENSE language claiming an active patent was
+incorrect and has been removed.
+
+## Data attribution
+
+The Cancer Genome Atlas (TCGA) data used in these analyses were obtained
+from the NCI Genomic Data Commons (GDC). Users must:
+
+1. Acknowledge the specific TCGA datasets and NIH-designated repositories
+   in any publication or redistribution of analysis results.
+2. Not attempt to re-identify individual research participants.
+3. Comply with GDC open-access and NIH Genomic Data Sharing policies for
+   any redistributed derived matrices.
+
+See: https://gdc.cancer.gov/access-data/data-access-policies
+
+## Third-party software
+
+Analyses use open-source libraries including NumPy, pandas, scikit-learn,
+LightGBM, and XGBoost under their respective licenses.

@@ -302,27 +302,34 @@ def main():
     le.fit(sorted(set(labels)))
     print(f"\n  Cancer types ({len(le.classes_)}): {list(le.classes_)}")
 
-    # Scale features
-    scaler = StandardScaler()
-    X = scaler.fit_transform(feature_df.values)
+    # Split patient IDs BEFORE scaling (train-only scaler fit).
+    # NOTE: gene/probe variance selection in step2/step2b still uses the full cohort;
+    # a full leakage-free feature rebuild requires re-running those steps with
+    # train-only selection (see science/audit_2026-07-30/).
+    patient_ids = list(feature_df.index)
+    y_enc_all = le.transform(labels)
+    train_ids, test_ids, y_train, y_test = train_test_split(
+        patient_ids, labels, test_size=0.2, random_state=RANDOM_STATE, stratify=y_enc_all,
+    )
+    X_train_df = feature_df.loc[train_ids]
+    X_test_df = feature_df.loc[test_ids]
     feature_names = list(feature_df.columns)
 
-    # Train/test split
-    X_train, X_test, y_train, y_test = train_test_split_balanced(
-        X, labels, test_size=0.2,
-    )
-    print(f"\n  Train: {X_train.shape[0]} samples")
+    scaler = StandardScaler()
+    X_train = scaler.fit_transform(X_train_df.values)
+    X_test = scaler.transform(X_test_df.values)
+    print(f"\n  Train: {X_train.shape[0]} samples (scaler fit on train only)")
     print(f"  Test: {X_test.shape[0]} samples")
 
     # Train and evaluate models
     results = train_and_evaluate_models(X_train, X_test, y_train, y_test, le)
 
-    # Find best model
-    best_name = max(results, key=lambda k: results[k]["test_balanced_accuracy"])
+    # Champion by training CV only — do not use the test set for model selection
+    best_name = max(results, key=lambda k: results[k]["cv_mean"])
     best_result = results[best_name]
     best_model = best_result["model"]
     print(f"\n{'='*60}")
-    print(f"BEST MODEL: {best_name}")
+    print(f"BEST MODEL (by training CV): {best_name}")
     print(f"  CV balanced accuracy: {best_result['cv_mean']:.4f} ± {best_result['cv_std']:.4f}")
     print(f"  Test balanced accuracy: {best_result['test_balanced_accuracy']:.4f}")
     print(f"{'='*60}")
@@ -373,14 +380,26 @@ def main():
         "n_features": X_train.shape[1],
         "n_classes": len(le.classes_),
         "classes": list(le.classes_),
-        "samples_per_class": X_train.shape[0] // len(le.classes_),
+        "samples_per_class": (X_train.shape[0] + X_test.shape[0]) // len(le.classes_),
         "best_model": best_name,
+        "best_model_selection": "training_cv_mean",
+        "scaler_fit_on": "train_only",
         "best_cv_accuracy": best_result["cv_mean"],
         "best_cv_std": best_result["cv_std"],
         "best_test_accuracy": best_result["test_balanced_accuracy"],
+        "feature_selection_note": (
+            "Expression/methylation top-2000 variance filters in step2/step2b "
+            "are still fit on the full cohort until those steps are refactored."
+        ),
     }
     with open(OUTPUT_DIR / "dataset_info.json", "w") as f:
         json.dump(dataset_info, f, indent=2)
+
+    # Freeze split membership for auditability
+    with open(OUTPUT_DIR / "train_patient_ids.json", "w") as f:
+        json.dump({"patient_ids": list(map(str, train_ids))}, f, indent=2)
+    with open(OUTPUT_DIR / "test_patient_ids.json", "w") as f:
+        json.dump({"patient_ids": list(map(str, test_ids))}, f, indent=2)
 
     print(f"\nAll results saved to {OUTPUT_DIR}/")
     print("Done!")

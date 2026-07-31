@@ -1,0 +1,11 @@
+{
+  "figures": [
+    "manuscript_rebuild/figures/figure1_study2_classical.png",
+    "manuscript_rebuild/figures/figure2_confusion_champion.png",
+    "manuscript_rebuild/figures/figure3_nested_cv.png",
+    "manuscript_rebuild/figures/figure4_original_vs_audited.png"
+  ],
+  "study2_source": "reruns/study2_leakage_free/leakage_free_summary.json",
+  "nested_available": true,
+  "leakage_free": true
+}

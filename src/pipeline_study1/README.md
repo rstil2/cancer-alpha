@@ -28,7 +28,7 @@ python src/pipeline_study1/step4_train_evaluate.py
 | `model_results.json` | LightGBM+SMOTE CV scores |
 | `lightgbm_smote_study1.pkl` | Trained pipeline |
 
-## Feature layout (110)
+## Feature layout
 
 | Modality | n | Source |
 |----------|---|--------|
@@ -36,8 +36,10 @@ python src/pipeline_study1/step4_train_evaluate.py
 | Mutation | 25 | TMB summaries + 22 driver genes |
 | Copy number | 20 | Segment statistics + chromosome means |
 | Fragmentomics | 15 | **Proxies** from CN segment length/amp profiles |
-| Clinical | 10 | TCGA clinical XML (`data_integration/tcga_large_cache/clinical/`) |
-| ICGC proxy | 20 | log2(TPM+1) of 20 pan-cancer genes from expression |
+| Clinical | 5 | Age, gender, stage, grade, lymph nodes (**outcome fields excluded by default**) |
+| ICGC proxy | 20 | log2(TPM+1) of 20 pan-cancer genes from **TCGA** expression |
+
+Total features = sum of the above (105 when outcome clinical fields are excluded).
 
 ## Cohort selection
 
@@ -47,7 +49,7 @@ Per-class counts are subsampled to manuscript targets in `config.TARGET_CLASS_CO
 ## Not yet implemented
 
 - **ICGC ARGO controlled tier** — DACO approval required; step2b uses open **ICGC Xena hub** data instead
-- **True TabTransformer / 58M transformer** — step4b uses MLP proxies for deep rows
+- **Genuine TabTransformer / attention transformers** — step4b uses ordinary MLP depth/capacity proxies only (not labelled as transformers)
 
 ## ICGC external validation (step 2b)
 

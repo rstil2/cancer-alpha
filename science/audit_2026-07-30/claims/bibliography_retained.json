@@ -1,0 +1,74 @@
+{
+  "weinstein": {
+    "doi": "10.1038/ng.2764",
+    "title": "The Cancer Genome Atlas Pan-Cancer analysis project",
+    "year": 2013,
+    "ok": true
+  },
+  "hoadley": {
+    "doi": "10.1016/j.cell.2018.03.022",
+    "title": "Cell-of-Origin Patterns Dominate the Molecular Classification of 10,000 Tumors from 33 Types of Cancer",
+    "year": 2018,
+    "ok": true
+  },
+  "grinsztajn": {
+    "doi": "10.48550/arXiv.2207.08815",
+    "title": "Why do tree-based models still outperform deep learning on tabular data?",
+    "year": 2022,
+    "ok": true
+  },
+  "shwartz": {
+    "doi": "10.1016/j.inffus.2021.11.011",
+    "title": "Tabular data: Deep learning is not all you need",
+    "year": 2022,
+    "ok": true
+  },
+  "melfresh": {
+    "doi": "10.48550/arXiv.2305.02997",
+    "title": "When Do Neural Nets Outperform Boosted Trees on Tabular Data?",
+    "year": 2023,
+    "ok": true
+  },
+  "borisov": {
+    "doi": "10.1109/TNNLS.2022.3229161",
+    "title": "Deep Neural Networks and Tabular Data: A Survey",
+    "year": 2024,
+    "ok": true
+  },
+  "xgb": {
+    "doi": "10.1145/2939672.2939785",
+    "title": "XGBoost",
+    "year": 2016,
+    "ok": true
+  },
+  "breiman": {
+    "doi": "10.1023/A:1010933404324",
+    "title": "Random Forests",
+    "year": 2001,
+    "ok": true
+  },
+  "mostavi": {
+    "doi": "10.1186/s12920-020-0677-2",
+    "title": "Convolutional neural network models for cancer type prediction based on gene expression",
+    "year": 2020,
+    "ok": true
+  },
+  "li": {
+    "doi": "10.1186/s12864-017-3906-0",
+    "title": "A comprehensive genomic pan-cancer classification using The Cancer Genome Atlas gene expression data",
+    "year": 2017,
+    "ok": true
+  },
+  "sondka": {
+    "doi": "10.1038/s41568-018-0060-1",
+    "title": "The COSMIC Cancer Gene Census: describing genetic dysfunction across all human cancers",
+    "year": 2018,
+    "ok": true
+  },
+  "topol": {
+    "doi": "10.1038/s41591-018-0300-7",
+    "title": "High-performance medicine: the convergence of human and artificial intelligence",
+    "year": 2019,
+    "ok": true
+  }
+}

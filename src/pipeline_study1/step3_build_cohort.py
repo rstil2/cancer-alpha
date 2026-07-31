@@ -15,8 +15,12 @@ from cohort_selection import (
     write_canonical_manifest,
 )
 from config import (
+    CLINICAL_FEATURE_NAMES,
     FEATURE_COUNTS,
+    ICGC_EXPRESSION_GENES,
+    INCLUDE_OUTCOME_CLINICAL,
     MUTATION_GENES,
+    OUTCOME_CLINICAL_FEATURE_NAMES,
     OUTPUT_DIR,
     TARGET_CLASS_COUNTS,
     TOTAL_FEATURES,
@@ -41,16 +45,10 @@ def _ordered_feature_names(meth_probes: list[str]) -> list[str]:
         "frag_high_amp_frac", "frag_high_del_frac",
         "frag_heterogeneity", "frag_length_entropy",
     ]
-    names += [
-        "clin_age", "clin_gender", "clin_vital", "clin_stage", "clin_grade",
-        "clin_days_to_death", "clin_days_to_last_followup", "clin_tumor_status",
-        "clin_neoplasm", "clin_lymph_nodes",
-    ]
-    names += [f"icgc_{g}" for g in [
-        "ESR1", "ERBB2", "EGFR", "KRAS", "BRAF", "PIK3CA", "TP53", "BRCA1",
-        "BRCA2", "MET", "ALK", "RET", "FGFR2", "CDK4", "CCND1", "MDM2",
-        "PTEN", "STK11", "NRAS", "MYC",
-    ]]
+    names += list(CLINICAL_FEATURE_NAMES)
+    if INCLUDE_OUTCOME_CLINICAL:
+        names += list(OUTCOME_CLINICAL_FEATURE_NAMES)
+    names += [f"icgc_{g}" for g in ICGC_EXPRESSION_GENES]
     assert len(names) == TOTAL_FEATURES, f"Expected {TOTAL_FEATURES}, got {len(names)}"
     return names
 
@@ -63,7 +61,7 @@ def load_pickle_dict(path: Path) -> dict:
 
 def main():
     print("=" * 60)
-    print("Study 1 Step 3: Build 110-feature cohort")
+    print("Study 1 Step 3: Build cohort (outcome clinical excluded by default)")
     print("=" * 60)
 
     required = [

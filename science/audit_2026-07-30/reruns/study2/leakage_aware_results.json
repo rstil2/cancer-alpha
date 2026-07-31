@@ -1,0 +1,731 @@
+{
+  "generated_at": "2026-07-30T19:43:22.347562+00:00",
+  "champion_by_cv": "XGBoost",
+  "champion_test_ba": 0.9800907258064516,
+  "results": {
+    "LightGBM": {
+      "cv_scores": [
+        0.97,
+        0.97,
+        0.975,
+        0.97,
+        0.96
+      ],
+      "cv_mean": 0.969,
+      "cv_std": 0.00489897948556636,
+      "test_balanced_accuracy": 0.9720262096774194,
+      "test_macro_f1": 0.9719602024264736,
+      "test_weighted_f1": 0.9719939500874589,
+      "test_log_loss": 0.12508800628028088,
+      "train_seconds": 31.214723825454712,
+      "classification_report": {
+        "TCGA-BRCA": {
+          "precision": 0.9393939393939394,
+          "recall": 1.0,
+          "f1-score": 0.96875,
+          "support": 31.0
+        },
+        "TCGA-COAD": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9836065573770492,
+          "support": 31.0
+        },
+        "TCGA-HNSC": {
+          "precision": 0.967741935483871,
+          "recall": 0.967741935483871,
+          "f1-score": 0.967741935483871,
+          "support": 31.0
+        },
+        "TCGA-LIHC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 32.0
+        },
+        "TCGA-LUAD": {
+          "precision": 0.967741935483871,
+          "recall": 0.967741935483871,
+          "f1-score": 0.967741935483871,
+          "support": 31.0
+        },
+        "TCGA-LUSC": {
+          "precision": 0.9354838709677419,
+          "recall": 0.9354838709677419,
+          "f1-score": 0.9354838709677419,
+          "support": 31.0
+        },
+        "TCGA-PRAD": {
+          "precision": 0.9696969696969697,
+          "recall": 1.0,
+          "f1-score": 0.9846153846153847,
+          "support": 32.0
+        },
+        "TCGA-STAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "accuracy": 0.972,
+        "macro avg": {
+          "precision": 0.9725073313782991,
+          "recall": 0.9720262096774194,
+          "f1-score": 0.9719602024264736,
+          "support": 250.0
+        },
+        "weighted avg": {
+          "precision": 0.9726060606060606,
+          "recall": 0.972,
+          "f1-score": 0.9719939500874589,
+          "support": 250.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          29,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "fixed_hyperparameters": {
+        "n_estimators": 450,
+        "num_leaves": 45,
+        "max_depth": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 25,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "reg_alpha": 2.5,
+        "reg_lambda": 3.2
+      }
+    },
+    "XGBoost": {
+      "cv_scores": [
+        0.98,
+        0.97,
+        0.975,
+        0.975,
+        0.965
+      ],
+      "cv_mean": 0.9730000000000001,
+      "cv_std": 0.00509901951359279,
+      "test_balanced_accuracy": 0.9800907258064516,
+      "test_macro_f1": 0.9800296727187261,
+      "test_weighted_f1": 0.9800604030789118,
+      "test_log_loss": 0.07765038991125063,
+      "train_seconds": 86.66392016410828,
+      "classification_report": {
+        "TCGA-BRCA": {
+          "precision": 0.96875,
+          "recall": 1.0,
+          "f1-score": 0.9841269841269841,
+          "support": 31.0
+        },
+        "TCGA-COAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "TCGA-HNSC": {
+          "precision": 0.9375,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9523809523809523,
+          "support": 31.0
+        },
+        "TCGA-LIHC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 32.0
+        },
+        "TCGA-LUAD": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9836065573770492,
+          "support": 31.0
+        },
+        "TCGA-LUSC": {
+          "precision": 0.9375,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9523809523809523,
+          "support": 31.0
+        },
+        "TCGA-PRAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 32.0
+        },
+        "TCGA-STAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "accuracy": 0.98,
+        "macro avg": {
+          "precision": 0.98046875,
+          "recall": 0.9800907258064516,
+          "f1-score": 0.9800296727187261,
+          "support": 250.0
+        },
+        "weighted avg": {
+          "precision": 0.980625,
+          "recall": 0.98,
+          "f1-score": 0.9800604030789118,
+          "support": 250.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ]
+    },
+    "RandomForest": {
+      "cv_scores": [
+        0.96,
+        0.965,
+        0.955,
+        0.96,
+        0.96
+      ],
+      "cv_mean": 0.96,
+      "cv_std": 0.003162277660168382,
+      "test_balanced_accuracy": 0.9720262096774194,
+      "test_macro_f1": 0.9720251604299397,
+      "test_weighted_f1": 0.9721199268884356,
+      "test_log_loss": 0.26120742955024506,
+      "train_seconds": 3.625882148742676,
+      "classification_report": {
+        "TCGA-BRCA": {
+          "precision": 0.96875,
+          "recall": 1.0,
+          "f1-score": 0.9841269841269841,
+          "support": 31.0
+        },
+        "TCGA-COAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "TCGA-HNSC": {
+          "precision": 0.9090909090909091,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9375,
+          "support": 31.0
+        },
+        "TCGA-LIHC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 32.0
+        },
+        "TCGA-LUAD": {
+          "precision": 1.0,
+          "recall": 0.967741935483871,
+          "f1-score": 0.9836065573770492,
+          "support": 31.0
+        },
+        "TCGA-LUSC": {
+          "precision": 0.9032258064516129,
+          "recall": 0.9032258064516129,
+          "f1-score": 0.9032258064516129,
+          "support": 31.0
+        },
+        "TCGA-PRAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 32.0
+        },
+        "TCGA-STAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "accuracy": 0.972,
+        "macro avg": {
+          "precision": 0.9726333394428153,
+          "recall": 0.9720262096774194,
+          "f1-score": 0.9720251604299397,
+          "support": 250.0
+        },
+        "weighted avg": {
+          "precision": 0.9728522727272727,
+          "recall": 0.972,
+          "f1-score": 0.9721199268884356,
+          "support": 250.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          30,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          30,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ]
+    },
+    "LogisticRegression": {
+      "cv_scores": [
+        0.975,
+        0.97,
+        0.9550000000000001,
+        0.985,
+        0.965
+      ],
+      "cv_mean": 0.97,
+      "cv_std": 0.009999999999999976,
+      "test_balanced_accuracy": 0.9841229838709677,
+      "test_macro_f1": 0.9839969758064516,
+      "test_weighted_f1": 0.9839959677419355,
+      "test_log_loss": 0.07081999357646976,
+      "train_seconds": 0.2771480083465576,
+      "classification_report": {
+        "TCGA-BRCA": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "TCGA-COAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "TCGA-HNSC": {
+          "precision": 0.9393939393939394,
+          "recall": 1.0,
+          "f1-score": 0.96875,
+          "support": 31.0
+        },
+        "TCGA-LIHC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 32.0
+        },
+        "TCGA-LUAD": {
+          "precision": 0.967741935483871,
+          "recall": 0.967741935483871,
+          "f1-score": 0.967741935483871,
+          "support": 31.0
+        },
+        "TCGA-LUSC": {
+          "precision": 0.967741935483871,
+          "recall": 0.967741935483871,
+          "f1-score": 0.967741935483871,
+          "support": 31.0
+        },
+        "TCGA-PRAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 32.0
+        },
+        "TCGA-STAD": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 31.0
+        },
+        "accuracy": 0.984,
+        "macro avg": {
+          "precision": 0.9843597262952102,
+          "recall": 0.9841229838709677,
+          "f1-score": 0.9839969758064516,
+          "support": 250.0
+        },
+        "weighted avg": {
+          "precision": 0.9844848484848485,
+          "recall": 0.984,
+          "f1-score": 0.9839959677419355,
+          "support": 250.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          30,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          30,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31
+        ]
+      ]
+    }
+  },
+  "shuffled_label_control": {
+    "test_balanced_accuracy": 0.1123991935483871,
+    "expected_chance": 0.125,
+    "note": "Labels shuffled on training set only; chance \u2248 12.5% for 8 classes."
+  },
+  "prevalence_reweight": {
+    "method": "prevalence_weighted_recall_on_same_predictions_no_resampling",
+    "natural_prevalence_used": {
+      "TCGA-BRCA": 0.3,
+      "TCGA-COAD": 0.12,
+      "TCGA-HNSC": 0.08,
+      "TCGA-LIHC": 0.03,
+      "TCGA-LUAD": 0.18,
+      "TCGA-LUSC": 0.1,
+      "TCGA-PRAD": 0.15,
+      "TCGA-STAD": 0.04
+    },
+    "normalized_weights": {
+      "TCGA-BRCA": 0.3,
+      "TCGA-COAD": 0.12,
+      "TCGA-HNSC": 0.08,
+      "TCGA-LIHC": 0.03,
+      "TCGA-LUAD": 0.18,
+      "TCGA-LUSC": 0.1,
+      "TCGA-PRAD": 0.15,
+      "TCGA-STAD": 0.04
+    },
+    "per_class_recall": {
+      "TCGA-BRCA": 1.0,
+      "TCGA-COAD": 1.0,
+      "TCGA-HNSC": 0.967741935483871,
+      "TCGA-LIHC": 0.9375,
+      "TCGA-LUAD": 0.967741935483871,
+      "TCGA-LUSC": 0.967741935483871,
+      "TCGA-PRAD": 1.0,
+      "TCGA-STAD": 1.0
+    },
+    "balanced_accuracy": 0.9800907258064516,
+    "prevalence_weighted_recall": 0.9865120967741936,
+    "delta_pp": 0.64,
+    "note": "This does not claim a new independent cohort. It reweights the same held-out predictions. The legacy 0.7 pp claim from real_tcga_large is retired."
+  },
+  "comparison_to_original_artifact": {
+    "LightGBM": {
+      "original_test_ba": 0.9841229838709677,
+      "audited_test_ba": 0.9720262096774194,
+      "delta_pp": -1.21
+    },
+    "XGBoost": {
+      "original_test_ba": 0.9800907258064516,
+      "audited_test_ba": 0.9800907258064516,
+      "delta_pp": 0.0
+    },
+    "RandomForest": {
+      "original_test_ba": 0.9720262096774194,
+      "audited_test_ba": 0.9720262096774194,
+      "delta_pp": 0.0
+    },
+    "LogisticRegression": {
+      "original_test_ba": 0.9841229838709677,
+      "audited_test_ba": 0.9841229838709677,
+      "delta_pp": 0.0
+    }
+  },
+  "limitations": [
+    "Gene/probe variance selection still global in source pickles.",
+    "LightGBM uses fixed auditable hyperparameters (no Optuna in this audit run).",
+    "No genuine MLP/TabTransformer trained."
+  ]
+}

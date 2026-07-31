@@ -245,18 +245,20 @@ def icgc_expression_features(gene_tpm: dict[str, float]) -> dict[str, float]:
 
 
 def parse_clinical_xml(filepath: str | Path) -> dict[str, float]:
-    features = {
-        "clin_age": np.nan,
-        "clin_gender": np.nan,
-        "clin_vital": np.nan,
-        "clin_stage": np.nan,
-        "clin_grade": np.nan,
-        "clin_days_to_death": np.nan,
-        "clin_days_to_last_followup": np.nan,
-        "clin_tumor_status": np.nan,
-        "clin_neoplasm": np.nan,
-        "clin_lymph_nodes": np.nan,
-    }
+    """Parse clinical XML into predictor features.
+
+    Outcome / post-diagnosis fields are omitted unless INCLUDE_OUTCOME_CLINICAL.
+    """
+    from config import (
+        CLINICAL_FEATURE_NAMES,
+        INCLUDE_OUTCOME_CLINICAL,
+        OUTCOME_CLINICAL_FEATURE_NAMES,
+    )
+
+    keep = list(CLINICAL_FEATURE_NAMES)
+    if INCLUDE_OUTCOME_CLINICAL:
+        keep.extend(OUTCOME_CLINICAL_FEATURE_NAMES)
+    features = {k: np.nan for k in keep}
     try:
         tree = ET.parse(filepath)
         root = tree.getroot()
@@ -273,30 +275,30 @@ def parse_clinical_xml(filepath: str | Path) -> dict[str, float]:
                 pass
         elif tag == "gender" and text:
             features["clin_gender"] = 1.0 if text.upper() == "MALE" else 0.0
-        elif tag == "vital_status" and text:
+        elif INCLUDE_OUTCOME_CLINICAL and tag == "vital_status" and text:
             features["clin_vital"] = 1.0 if text.lower() == "dead" else 0.0
         elif tag in ("tumor_stage", "pathologic_stage", "clinical_stage") and text:
             features["clin_stage"] = _encode_stage(text) / 4.0
         elif tag in ("histological_grade", "neoplasm_histologic_grade") and text:
             features["clin_grade"] = _encode_grade(text) / 4.0
-        elif tag == "days_to_death" and text:
+        elif INCLUDE_OUTCOME_CLINICAL and tag == "days_to_death" and text:
             try:
                 features["clin_days_to_death"] = float(text) / 10000.0
             except ValueError:
                 pass
-        elif tag == "days_to_last_followup" and text:
+        elif INCLUDE_OUTCOME_CLINICAL and tag == "days_to_last_followup" and text:
             try:
                 features["clin_days_to_last_followup"] = float(text) / 10000.0
             except ValueError:
                 pass
-        elif tag == "person_neoplasm_cancer_status" and text:
+        elif INCLUDE_OUTCOME_CLINICAL and tag == "person_neoplasm_cancer_status" and text:
             features["clin_tumor_status"] = 1.0 if "tumor" in text.lower() else 0.0
         elif tag == "lymph_node_examined_count" and text:
             try:
                 features["clin_lymph_nodes"] = float(text) / 50.0
             except ValueError:
                 pass
-        elif tag in ("new_tumor_event_after_initial_treatment",) and text:
+        elif INCLUDE_OUTCOME_CLINICAL and tag in ("new_tumor_event_after_initial_treatment",) and text:
             features["clin_neoplasm"] = 1.0 if text.upper() == "YES" else 0.0
         for child in elem:
             walk(child)

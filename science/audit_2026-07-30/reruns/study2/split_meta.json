@@ -1,0 +1,9 @@
+{
+  "random_state": 42,
+  "n_per_class": 156,
+  "n_train": 998,
+  "n_test": 250,
+  "n_features": 4063,
+  "scaler_fit_on": "train_only",
+  "feature_selection_status": "UNRESOLVED: top-2000 gene/probe selection already baked into pickles (global). Requires step2/2b refactor for full leakage-free claim."
+}

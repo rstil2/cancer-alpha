@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-07-30T19:38:33.759955+00:00",
+  "manuscript_id": "CMPB-D-26-05600",
+  "audit_stance": "Current 98.4%, 82.4%, and 0.7 pp claims are provisional until leakage-free reruns complete.",
+  "study2_split_replay": {
+    "pipeline": "src/pipeline/step4_train_evaluate.py (replayed)",
+    "random_state": 42,
+    "samples_per_class_target": 156,
+    "samples_per_class_used": 156,
+    "n_common_multimodal": 1432,
+    "n_balanced": 1248,
+    "n_train": 998,
+    "n_test": 250,
+    "n_features": 4063,
+    "classes": [
+      "TCGA-BRCA",
+      "TCGA-COAD",
+      "TCGA-HNSC",
+      "TCGA-LIHC",
+      "TCGA-LUAD",
+      "TCGA-LUSC",
+      "TCGA-PRAD",
+      "TCGA-STAD"
+    ],
+    "class_counts_balanced": {
+      "TCGA-LUAD": 156,
+      "TCGA-LUSC": 156,
+      "TCGA-PRAD": 156,
+      "TCGA-LIHC": 156,
+      "TCGA-COAD": 156,
+      "TCGA-STAD": 156,
+      "TCGA-BRCA": 156,
+      "TCGA-HNSC": 156
+    },
+    "warnings": [
+      "This reconstructs IDs using current matrices + seed 42.",
+      "Original run did not save split manifests; membership is best-effort replay.",
+      "Feature selection and scaling in original run used full cohort (leakage)."
+    ]
+  },
+  "study1_study2_overlap": {
+    "n_study1": 158,
+    "n_study2_common_pool": 1432,
+    "overlap": 143,
+    "study1_only": 15,
+    "note": "Overlapping patients do not make studies independent cohorts."
+  },
+  "artifact_classes": {
+    "authentic_tcga_processed": [
+      "data/real_model_results/expression_features.pkl",
+      "data/real_model_results/methylation_features.pkl",
+      "data/real_model_results/mutation_features.pkl",
+      "data/production_tcga/"
+    ],
+    "reproduced_study1_pinned": [
+      "data/study1_results/canonical_patient_manifest.json",
+      "data/study1_results/features_110.pkl",
+      "data/study1_results/model_results.json"
+    ],
+    "proxy_or_imputed": [
+      "Study1 fragmentomics (CN-derived proxies)",
+      "Study1 icgc_* expression (TCGA genes labeled ICGC)",
+      "Study1 clinical median imputation",
+      "ICGC Xena external: mutation-only + imputed methylation"
+    ],
+    "synthetic_or_demo": [
+      "data/tcga/*.npy",
+      "cancer_genomics_ai_demo_minimal/",
+      "demo/"
+    ],
+    "legacy_unrelated_to_study2": [
+      "data/real_tcga_large/ (1200x2000 anonymous; imbalance test input)",
+      "archive/legacy_root/scripts/train_transformer_real_tcga_balanced.py",
+      "models/oncura_transformer_real_tcga_balanced/"
+    ],
+    "unreconstructible": [
+      "Original Study1 158-patient barcode list used for historical 95.0%/92.1%",
+      "Study2 MLP 93.6% / TabTransformer 91.6% result artifacts"
+    ],
+    "documentation_only_claims": [
+      "docs/CANONICAL.md deep baselines MLP/TabTransformer",
+      "VC/PAC arithmetic and N_e* phase-transition claims",
+      "Learning curves, bias-variance bootstrap, paired t-tests in MS"
+    ]
+  },
+  "critical_findings_seed": [
+    "Study2 feature selection/imputation/scaling fitted on full cohort before split",
+    "Study2 best model selected on test set",
+    "Study1 original 158 IDs unreconstructible; reproduced cohort pinned",
+    "Study1 fragmentomics/ICGC features are proxies; clinical includes outcome fields",
+    "Imbalance stress test uses 1200x2000 anonymous matrix, not Study2 1248x4063",
+    "MLP/TabTransformer Study2 rows have no matching pipeline artifacts"
+  ]
+}
