@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Step 2: Extract expression features from real TCGA RNA-seq files.
 
-Reads STAR gene count TSVs, extracts TPM for protein-coding genes,
-applies log2 transform and variance filtering.
+Writes:
+  - expression_features_wide.pkl  — all genes present in >90% samples (log2 TPM+1)
+  - expression_features.pkl       — legacy top-2000 by *global* variance (compat only)
+
+Prefer step4_leakage_free.py, which selects the top-2000 genes on the training
+partition only from the wide matrix.
 """
 
 import os
@@ -17,7 +21,7 @@ MAPPING_CSV = PROJECT_ROOT / "data" / "file_patient_mapping.csv"
 DATA_DIR = PROJECT_ROOT / "data" / "production_tcga" / "expression"
 OUTPUT_DIR = PROJECT_ROOT / "data" / "real_model_results"
 
-TOP_N_GENES = 2000  # Keep top N most variable genes
+TOP_N_GENES = 2000  # Keep top N most variable genes (legacy global filter)
 
 
 def parse_star_gene_counts(filepath):
@@ -112,16 +116,24 @@ def main():
     # Log2(TPM + 1) transform
     expr_matrix = np.log2(expr_matrix + 1)
 
-    # Variance filter: keep top N genes
+    # Wide matrix (preferred for leakage-free train-only selection)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    expr_wide = pd.DataFrame(expr_matrix, columns=common_genes, index=patient_ids)
+    expr_wide.to_pickle(OUTPUT_DIR / "expression_features_wide.pkl")
+    pd.Series(common_genes).to_csv(
+        OUTPUT_DIR / "expression_gene_names_wide.csv", index=False, header=False
+    )
+    print(f"  Saved expression_features_wide.pkl: {expr_wide.shape}")
+
+    # Legacy global variance filter (compat; do not use for new claims)
     variances = np.var(expr_matrix, axis=0)
     top_indices = np.argsort(variances)[-TOP_N_GENES:]
-    top_indices = np.sort(top_indices)  # Keep sorted order
+    top_indices = np.sort(top_indices)
 
     expr_filtered = expr_matrix[:, top_indices]
     top_gene_names = [common_genes[i] for i in top_indices]
 
-    print(f"  Final expression matrix: {expr_filtered.shape}")
-    print(f"  Top variance genes kept: {TOP_N_GENES}")
+    print(f"  Legacy global top-{TOP_N_GENES} matrix: {expr_filtered.shape}")
 
     # Build metadata DataFrame
     cancer_types = [all_samples[pid]["cancer_type"] for pid in patient_ids]
@@ -130,21 +142,16 @@ def main():
         "cancer_type": cancer_types,
     })
 
-    # Save outputs
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
     expr_df = pd.DataFrame(expr_filtered, columns=top_gene_names, index=patient_ids)
     expr_df.to_pickle(OUTPUT_DIR / "expression_features.pkl")
     metadata.to_csv(OUTPUT_DIR / "expression_metadata.csv", index=False)
-
-    # Also save gene names for interpretability
     pd.Series(top_gene_names).to_csv(OUTPUT_DIR / "expression_gene_names.csv", index=False, header=False)
 
     print(f"\nSaved to {OUTPUT_DIR}:")
-    print(f"  expression_features.pkl: {expr_filtered.shape}")
+    print(f"  expression_features_wide.pkl: {expr_wide.shape}")
+    print(f"  expression_features.pkl (legacy global filter): {expr_filtered.shape}")
     print(f"  expression_metadata.csv: {len(metadata)} samples")
-    print(f"  expression_gene_names.csv: {len(top_gene_names)} genes")
 
-    # Summary stats
     print(f"\nPer cancer type in final dataset:")
     for ct in sorted(metadata["cancer_type"].unique()):
         n = len(metadata[metadata["cancer_type"] == ct])
