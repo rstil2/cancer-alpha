@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-08-08T14:41:56.259047+00:00",
+  "phase": 1,
+  "estimand": "ent_null_variance_decomposition_and_lineage_perm",
+  "data_dir": "/Users/stillwell/projects/cancer-alpha/data/ent_pancan33",
+  "cohort": "expr_meth_mut",
+  "n_patients": 3980,
+  "n_types": 33,
+  "n_probes": 23558,
+  "somatic_covariates": [
+    "tmb_log",
+    "tmb_nonsynonymous",
+    "driver_gene_count"
+  ],
+  "purity_included": false,
+  "smoke": false,
+  "n_folds": 5,
+  "n_permutations": 50,
+  "elapsed_seconds": 176.6136989593506,
+  "variance_decomposition_mean": {
+    "mean_frac_lineage": 0.27960607605002924,
+    "mean_frac_somatic": 0.0039171023112539016,
+    "mean_frac_residual": 0.7164768216387168,
+    "median_frac_lineage": 0.2688707348396461,
+    "median_frac_somatic": 0.0015624158667026378,
+    "median_frac_residual": 0.7270109316201057
+  },
+  "lineage_permutation": {
+    "n_lineage_sig_q01": 23530,
+    "frac_lineage_sig_q01": 0.9988114440954241
+  },
+  "candidate_sets": {
+    "high_residual_cutoff": 0.9012856784086286,
+    "lineage_dominated_cutoff": 0.34472806765010594,
+    "n_high_residual": 2356,
+    "frac_high_residual": 0.10000848968503269,
+    "n_lineage_dominated": 7068,
+    "frac_lineage_dominated": 0.3000254690550981,
+    "n_residual_candidates": 2328,
+    "frac_residual_candidates": 0.09881993378045674
+  },
+  "claim_note": "Mean variance fractions are probe-level R\u00b2 decompositions, NOT classification BA. The ~93\u201398% lineage figures from Phase 1 nested CV are tissue-prediction ceilings, a different estimand. Purity term T not included. Residual candidates are not DepMap-validated drivers and must not be reported as the brief's <10% claim yet."
+}

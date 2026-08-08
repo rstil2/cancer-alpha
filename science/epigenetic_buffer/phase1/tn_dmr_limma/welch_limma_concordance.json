@@ -1,0 +1,11 @@
+{
+  "welch_n_probes": 4211,
+  "limma_n_probes": 4195,
+  "probe_intersect": 4195,
+  "probe_jaccard": 0.9962004274519116,
+  "limma_subset_of_welch": true,
+  "welch_n_genes": 4278,
+  "limma_n_genes": 4265,
+  "gene_intersect": 4265,
+  "gene_jaccard": 0.9969611968209444
+}

@@ -76,6 +76,8 @@ src/*
 !src/pipeline/**
 !src/pipeline_study1/
 !src/pipeline_study1/**
+!src/pipeline_ent/
+!src/pipeline_ent/**
 scripts/
 
 # Development directories with IP
@@ -193,6 +195,13 @@ pipeline_output/
 science/*
 !science/jbi_revision/
 science/jbi_revision/**/.DS_Store
+# E-NT / Genome Biology package (code + MS + figures + locked summaries; no pickles)
+!science/epigenetic_buffer/
+!science/epigenetic_buffer/**
+science/epigenetic_buffer/**/*.pkl
+science/epigenetic_buffer/**/.DS_Store
+science/epigenetic_buffer/**/__pycache__/
+science/epigenetic_buffer/**/*.log
 # Track audited rebuild text/code (not generated binaries or large matrices)
 !science/audit_2026-07-30/
 !science/audit_2026-07-30/**
@@ -219,6 +228,11 @@ models/ultra_advanced_comprehensive/
 
 # Data files at root
 *.csv
+!science/epigenetic_buffer/**/*.csv
+!src/pipeline_ent/**/*.csv
+!src/pipeline/**/*.csv
+!src/pipeline_study1/**/*.csv
+!demo/**/*.csv
 
 # JSON output and assessment files
 *_test.json

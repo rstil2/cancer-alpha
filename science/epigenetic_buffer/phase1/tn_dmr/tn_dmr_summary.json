@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-08-08T16:50:38.866854+00:00",
+  "method": "welch_t_bh_fdr_python",
+  "not_limma": true,
+  "note": "Python Welch t-test + BH-FDR per cancer type; not R limma/DSS. Solid Tissue Normal only; blood normals excluded.",
+  "thresholds": {
+    "min_normals": 10,
+    "min_tumors": 20,
+    "fdr": 0.05,
+    "min_abs_delta": 0.2,
+    "min_types_for_consensus": 2
+  },
+  "n_probes_tested": 23558,
+  "n_usable_types": 17,
+  "n_normals_parsed": 968,
+  "n_consensus_dmr_probes": 4211,
+  "n_dmr_genes": 4278,
+  "per_type": [
+    {
+      "cancer_type": "TCGA-KIRC",
+      "n_tumor": 535,
+      "n_normal": 359,
+      "n_dmr": 440,
+      "frac_dmr": 0.018677307071907633,
+      "mean_abs_delta_dmr": 0.2521907687187195
+    },
+    {
+      "cancer_type": "TCGA-COAD",
+      "n_tumor": 408,
+      "n_normal": 70,
+      "n_dmr": 2152,
+      "frac_dmr": 0.09134901095169369,
+      "mean_abs_delta_dmr": 0.298004150390625
+    },
+    {
+      "cancer_type": "TCGA-LUSC",
+      "n_tumor": 437,
+      "n_normal": 62,
+      "n_dmr": 1197,
+      "frac_dmr": 0.05081076492062144,
+      "mean_abs_delta_dmr": 0.2687642574310303
+    },
+    {
+      "cancer_type": "TCGA-KIRP",
+      "n_tumor": 291,
+      "n_normal": 50,
+      "n_dmr": 461,
+      "frac_dmr": 0.01956872400033959,
+      "mean_abs_delta_dmr": 0.25342631340026855
+    },
+    {
+      "cancer_type": "TCGA-LIHC",
+      "n_tumor": 377,
+      "n_normal": 50,
+      "n_dmr": 1290,
+      "frac_dmr": 0.0547584684608201,
+      "mean_abs_delta_dmr": 0.25823545455932617
+    },
+    {
+      "cancer_type": "TCGA-UCEC",
+      "n_tumor": 547,
+      "n_normal": 47,
+      "n_dmr": 2169,
+      "frac_dmr": 0.09207063417947194,
+      "mean_abs_delta_dmr": 0.29866698384284973
+    },
+    {
+      "cancer_type": "TCGA-PRAD",
+      "n_tumor": 450,
+      "n_normal": 45,
+      "n_dmr": 1142,
+      "frac_dmr": 0.04847610153663299,
+      "mean_abs_delta_dmr": 0.26255008578300476
+    },
+    {
+      "cancer_type": "TCGA-THCA",
+      "n_tumor": 450,
+      "n_normal": 45,
+      "n_dmr": 93,
+      "frac_dmr": 0.003947703540198659,
+      "mean_abs_delta_dmr": 0.2637726664543152
+    },
+    {
+      "cancer_type": "TCGA-HNSC",
+      "n_tumor": 457,
+      "n_normal": 41,
+      "n_dmr": 1226,
+      "frac_dmr": 0.05204176925036081,
+      "mean_abs_delta_dmr": 0.2580537796020508
+    },
+    {
+      "cancer_type": "TCGA-BRCA",
+      "n_tumor": 455,
+      "n_normal": 39,
+      "n_dmr": 1439,
+      "frac_dmr": 0.06108328381017064,
+      "mean_abs_delta_dmr": 0.2633841633796692
+    },
+    {
+      "cancer_type": "TCGA-LUAD",
+      "n_tumor": 416,
+      "n_normal": 37,
+      "n_dmr": 964,
+      "frac_dmr": 0.04092028185754309,
+      "mean_abs_delta_dmr": 0.2525920867919922
+    },
+    {
+      "cancer_type": "TCGA-STAD",
+      "n_tumor": 443,
+      "n_normal": 27,
+      "n_dmr": 884,
+      "frac_dmr": 0.03752440784446897,
+      "mean_abs_delta_dmr": 0.24865896999835968
+    },
+    {
+      "cancer_type": "TCGA-BLCA",
+      "n_tumor": 412,
+      "n_normal": 21,
+      "n_dmr": 1652,
+      "frac_dmr": 0.07012479836998048,
+      "mean_abs_delta_dmr": 0.26476436853408813
+    },
+    {
+      "cancer_type": "TCGA-ESCA",
+      "n_tumor": 185,
+      "n_normal": 16,
+      "n_dmr": 739,
+      "frac_dmr": 0.031369386195772134,
+      "mean_abs_delta_dmr": 0.24428482353687286
+    },
+    {
+      "cancer_type": "TCGA-OV",
+      "n_tumor": 592,
+      "n_normal": 12,
+      "n_dmr": 1613,
+      "frac_dmr": 0.06846930978860684,
+      "mean_abs_delta_dmr": 0.28885331749916077
+    },
+    {
+      "cancer_type": "TCGA-READ",
+      "n_tumor": 165,
+      "n_normal": 12,
+      "n_dmr": 2267,
+      "frac_dmr": 0.09623057984548773,
+      "mean_abs_delta_dmr": 0.3052542805671692
+    },
+    {
+      "cancer_type": "TCGA-PAAD",
+      "n_tumor": 184,
+      "n_normal": 10,
+      "n_dmr": 428,
+      "frac_dmr": 0.018167925969946513,
+      "mean_abs_delta_dmr": 0.23859147727489471
+    }
+  ],
+  "outputs": {
+    "probe_calls": "science/epigenetic_buffer/phase1/tn_dmr/probe_tn_dmr_calls.csv",
+    "genes": "science/epigenetic_buffer/phase1/tn_dmr/tn_dmr_gene_symbols.txt"
+  }
+}

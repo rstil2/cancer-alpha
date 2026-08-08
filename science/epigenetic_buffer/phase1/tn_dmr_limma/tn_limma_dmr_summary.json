@@ -1,0 +1,15 @@
+{
+  "method": "limma_ebayes_Mvalues",
+  "not_welch": true,
+  "thresholds": {
+    "min_normals": 10,
+    "min_tumors": 20,
+    "fdr": 0.05,
+    "min_abs_delta_beta": 0.2,
+    "min_types_for_consensus": 2
+  },
+  "n_probes_tested": 23558,
+  "n_usable_types": 17,
+  "n_consensus_dmr_probes": 4195,
+  "n_dmr_genes": 4265
+}

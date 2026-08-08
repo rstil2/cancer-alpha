@@ -1,0 +1,22 @@
+Dear Editor,
+
+Please consider our manuscript, “Type and purity conditioning reclassifies over a third of consensus cancer DMRs as confound-driven and prioritizes CRISPR-essential genes,” for publication as a Method article in Genome Biology.
+
+We report two linked results from a leakage-aware Epigenetic Neutrality Test (E-NT) on TCGA array methylation. First, after residualizing on cancer type and ABSOLUTE purity, 36.4% of 4,211 consensus tumor–normal DMR probes lose differential status (limma sensitivity 43.7%). That fraction is a concrete, falsifiable estimate of how much of a standard DMR pipeline’s output is attributable to field confound rather than residual locus-specific signal; we deliberately do not inflate it into a genome-wide >90% neutrality claim. Second, genes nominated from high-residual probes are more CRISPR-dependent in DepMap 24Q4 Chronos than genes from raw or type+purity-conditioned remaining DMRs (Δ ≈ −0.25), and the enrichment survives holding out cancer types before nomination (median Δ = −0.193; 5/5 repeats).
+
+The biological advance is operational: unconditioned DMR lists remain a default prior for epigenetic “hits,” yet they mix lineage memory, purity, and selection. E-NT separates prediction ceilings (methylation recovers type at 92.8% nested balanced accuracy on PanCan33) from probe-level variance shares and from DMR-universe buffer prevalence, then pressure-tests residual nominations on an orthogonal functional readout. Nominal gene-level P values are reported with an explicit gene–dependence caveat; effect sizes and type-holdout replication carry the DepMap claim.
+
+Genome Biology is an appropriate venue because the work is a genomics methods contribution with locked public-data protocols, open code, and a result the epigenomics community can apply immediately when nominating cancer DMRs. All analyses reuse public TCGA/GDC and DepMap resources; code is released at https://github.com/rstil2/cancer-alpha/releases/tag/v2026.08.08-ent-gb.
+
+This manuscript is original, has not been published previously, and is not under consideration elsewhere. The sole author approved the submission and declares no competing interests. Funding: none. As an independent scholar without institutional open-access support, I request consideration for a discretionary APC waiver at submission.
+
+Suggested article type: Method.
+
+Thank you for your consideration.
+
+Sincerely,
+
+R. Craig Stillwell  
+Independent Scholar  
+craig.stillwell@gmail.com  
+https://github.com/rstil2/cancer-alpha

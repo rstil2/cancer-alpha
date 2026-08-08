@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-08-08T17:13:41.163844+00:00",
+  "method": "genomic_window_nonsyn_log1p_pm_50000bp",
+  "window_bp": 50000,
+  "n_patients": 3980,
+  "n_probes": 23558,
+  "n_probes_with_coords": 23558,
+  "smoke": false,
+  "mean_inc_r2_tmb": 0.002935671790918332,
+  "mean_inc_r2_cis_gene": 0.0003937259236809163,
+  "mean_inc_r2_cis_window": 0.0004242657543947295,
+  "median_inc_r2_tmb": 0.0005939168234435077,
+  "median_inc_r2_cis_gene": 0.00012018666092677988,
+  "median_inc_r2_cis_window": 0.00012267850354674703,
+  "frac_probes_window_gt_tmb": 0.2673401816792597,
+  "frac_probes_window_gt_gene": 0.4986840988199338,
+  "elapsed_seconds": 129.78410577774048
+}

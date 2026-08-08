@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-08-08T16:54:30.131970+00:00",
+  "method": "cis_genic_nonsyn_log1p_vs_global_tmb_log",
+  "n_patients": 3980,
+  "n_probes": 23558,
+  "smoke": false,
+  "mean_inc_r2_tmb": 0.002935671790918332,
+  "mean_inc_r2_cis": 0.0003937259236809163,
+  "mean_inc_r2_tmb_cis": 0.0031646239728277256,
+  "median_inc_r2_tmb": 0.0005939168234435077,
+  "median_inc_r2_cis": 0.00012018666092677988,
+  "frac_probes_cis_gt_tmb": 0.2646234824688004,
+  "note": "Cis = log1p(nonsyn mutations in probe-overlapping genes). Not genomic-window density. Smoke/engineering comparison of M terms."
+}

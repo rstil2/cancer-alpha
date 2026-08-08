@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-08-08T16:30:03.446280+00:00",
+  "phase": 2,
+  "estimand": "epistasis_vs_additive_tissue_prediction_scaffold",
+  "n_patients": 3980,
+  "n_probes": 50,
+  "additive_BA_mean": 0.8054146815541378,
+  "additive_BA_std": 0.010315162279227446,
+  "epistatic_BA_mean": 0.8027159571773176,
+  "epistatic_BA_std": 0.010413019577728154,
+  "delta_BA": -0.002698724376820172,
+  "shuffled_epistatic_BA_mean": 0.0317543583524772,
+  "chance": 0.030303030303030304,
+  "elapsed_seconds": 3.9725749492645264,
+  "claim_note": "Scaffold only: meth\u00d7TMB interactions for tissue prediction after simple concatenation. Not a locked Phase 2 paper result."
+}

@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-08-08T16:58:09.139076+00:00",
+  "phase": 2,
+  "smoke": false,
+  "n_splits": 5,
+  "n_probes_fs": 200,
+  "tissue_interactions": [
+    {
+      "covariate": "tmb_log",
+      "n": 3980,
+      "n_meth_features": 200,
+      "additive_BA_mean": 0.8852689926768915,
+      "additive_BA_std": 0.002521474204494486,
+      "epistatic_BA_mean": 0.881403356631831,
+      "epistatic_BA_std": 0.007731479989450904,
+      "delta_BA": -0.0038656360450605165,
+      "shuffled_epistatic_BA_mean": 0.025877836884553685
+    },
+    {
+      "covariate": "purity",
+      "n": 3840,
+      "n_meth_features": 200,
+      "additive_BA_mean": 0.8751246724117818,
+      "additive_BA_std": 0.012047204162382051,
+      "epistatic_BA_mean": 0.8729190889191608,
+      "epistatic_BA_std": 0.01385635747695511,
+      "delta_BA": -0.0022055834926210105,
+      "shuffled_epistatic_BA_mean": 0.0342239316048346
+    },
+    {
+      "covariate": "cnv_mean_abs_segment_mean",
+      "n": 2245,
+      "n_meth_features": 200,
+      "additive_BA_mean": 0.8837235199587763,
+      "additive_BA_std": 0.030395036635690636,
+      "epistatic_BA_mean": 0.8804816176813718,
+      "epistatic_BA_std": 0.032942052853831866,
+      "delta_BA": -0.003241902277404507,
+      "shuffled_epistatic_BA_mean": 0.03254323367660259
+    }
+  ],
+  "nonlinear_lineage": {
+    "meth_only_lr_BA_mean": 0.8852706114744237,
+    "meth_only_lr_BA_std": 0.0055779859971380255,
+    "meth_only_rf_BA_mean": 0.8234859555538356,
+    "meth_only_rf_BA_std": 0.010848893052848875,
+    "delta_rf_minus_lr_BA": -0.061784655920588016,
+    "shuffled_rf_BA_mean": 0.032953015187234536,
+    "chance": 0.030303030303030304
+  },
+  "residual_soak": {
+    "n_probes": 500,
+    "n_patients": 3980,
+    "mean_r2_lineage": 0.45997333855600386,
+    "mean_r2_lineage_tmb": 0.4670593558516297,
+    "mean_r2_lineage_tmb_quadratic": 0.46879472024834556,
+    "mean_r2_rf_type_tmb": 0.36746083668051505,
+    "mean_frac_residual_lineage": 0.5400266614439961,
+    "mean_frac_residual_lineage_tmb": 0.5329406441483703,
+    "mean_frac_residual_lineage_tmb_quadratic": 0.5312052797516544,
+    "mean_frac_residual_rf_type_tmb": 0.6325391633194849,
+    "delta_residual_tmb_vs_lineage_pp": -0.708601729562585,
+    "delta_residual_quad_vs_tmb_pp": -0.17353643967158844,
+    "delta_residual_rf_vs_tmb_pp": 9.959851917111468,
+    "note": "In-sample R\u00b2 (exploratory soak test). RF can overfit; interpret as upper bound on non-linear M absorption, not CV R\u00b2."
+  },
+  "elapsed_seconds": 28.727288007736206,
+  "claim_note": "Phase 2 engineering battery. Tissue BA uses stratified CV with half-cohort variance FS (not full nested Tier A-strict). Residual soak R\u00b2 is in-sample (RF upper bound). Freeze before manuscript claims."
+}

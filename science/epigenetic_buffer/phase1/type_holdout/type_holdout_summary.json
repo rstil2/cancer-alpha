@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-08-08T17:34:22.198157+00:00",
+  "holdout_frac": 0.25,
+  "n_repeats": 5,
+  "n_completed": 5,
+  "median_delta_mean": -0.19334323032938683,
+  "mean_delta_mean": -0.1846307510031121,
+  "n_reps_delta_negative": 5,
+  "n_reps_p_lt_0_05": 5,
+  "smoke": false,
+  "note": "Held-in-only residual candidates vs held-in lineage controls on DepMap. Not ICGC external multi-omics."
+}

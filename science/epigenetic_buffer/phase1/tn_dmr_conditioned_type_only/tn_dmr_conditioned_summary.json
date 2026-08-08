@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-08-08T17:29:10.855646+00:00",
+  "estimand": "tn_dmr_field_conditioned_prevalence",
+  "conditioning": "type",
+  "method": "welch_bh_on_residuals",
+  "thresholds": {
+    "min_normals": 10,
+    "min_tumors": 20,
+    "fdr": 0.05,
+    "min_abs_delta": 0.2,
+    "min_types_for_consensus": 2
+  },
+  "n_usable_types": 17,
+  "n_probes_tested": 23558,
+  "n_raw_consensus_probes": 4211,
+  "n_conditioned_consensus_probes": 2950,
+  "n_remain_in_raw_universe": 2950,
+  "frac_buffer_among_raw_dmrs": 0.2994538114462123,
+  "frac_remain_among_raw_dmrs": 0.7005461885537877,
+  "probe_jaccard_raw_vs_conditioned_consensus": 0.7005461885537877,
+  "n_remaining_genes": 3206,
+  "n_conditioned_consensus_genes": 3206,
+  "smoke": false,
+  "note": "Within-type, type indicators are constant; type+purity residualization primarily removes purity-driven TN shifts. Prevalence is among raw Welch consensus DMRs (NEUTRALITY_ESTIMAND.md)."
+}

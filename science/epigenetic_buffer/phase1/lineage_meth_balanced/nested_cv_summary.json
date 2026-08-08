@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-08-07T23:18:55.321717+00:00",
+  "project": "epigenetic_buffer_hypothesis",
+  "phase": 1,
+  "estimand": "tissue_lineage_upper_bound_nested_cv",
+  "protocol": "nested_cv_tier_a_strict_train_only_fs_scale_model_selection",
+  "modality": "meth",
+  "cohort": "balanced",
+  "label": "cancer_type_tissue_proxy",
+  "n_patients": 1248,
+  "n_classes": 8,
+  "outer_folds": 5,
+  "repeats": 3,
+  "inner_folds": 3,
+  "top_n_per_modality": 2000,
+  "models": [
+    "LightGBM",
+    "XGBoost",
+    "RandomForest",
+    "LogisticRegression"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "elapsed_seconds": 903.7216069698334,
+  "smoke": false,
+  "claim_note": "This is a lineage/tissue prediction upper bound under leakage-free nested CV. It is not a neutrality fraction (>90%/<10%) estimate.",
+  "n_outer_scores": 15,
+  "outer_ba_mean": 0.9764868951612904,
+  "outer_ba_std": 0.011875721705074612,
+  "outer_ba_ci95": [
+    0.9704769507692652,
+    0.9824968395533156
+  ],
+  "outer_ba_scores": [
+    0.9643397177419355,
+    0.9919354838709677,
+    0.9759324596774194,
+    0.9637096774193548,
+    0.9959677419354839,
+    0.9721522177419355,
+    0.9879032258064516,
+    0.959929435483871,
+    0.9838709677419355,
+    0.9799647177419355,
+    0.9761844758064516,
+    0.9838709677419355,
+    0.9558971774193548,
+    0.9717741935483871,
+    0.9838709677419355
+  ],
+  "champion_counts": {
+    "LogisticRegression": 15
+  },
+  "feature_stability": {
+    "meth_jaccard_mean": 0.9397197298285169
+  },
+  "classes": [
+    "TCGA-BRCA",
+    "TCGA-COAD",
+    "TCGA-HNSC",
+    "TCGA-LIHC",
+    "TCGA-LUAD",
+    "TCGA-LUSC",
+    "TCGA-PRAD",
+    "TCGA-STAD"
+  ],
+  "random_state_note": 42,
+  "shuffled_label_control": {
+    "outer_ba_mean": 0.11607862903225805,
+    "outer_ba_std": 0.020501283623595573,
+    "outer_ba_scores": [
+      0.10408266129032258,
+      0.13986895161290322,
+      0.10370463709677419,
+      0.09614415322580644,
+      0.13659274193548387
+    ],
+    "expected_chance": 0.125
+  }
+}

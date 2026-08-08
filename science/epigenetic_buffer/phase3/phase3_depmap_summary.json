@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-08-08T17:32:40.578807+00:00",
+  "phase": 3,
+  "depmap_release": "24Q4_figshare_27993248",
+  "depmap_file": "data/ent_pancan33/external/depmap/CRISPRGeneEffect.csv",
+  "candidate_gene_list": "science/epigenetic_buffer/phase1/depmap_prep_purity/residual_candidate_gene_symbols.txt",
+  "n_candidate_genes_input": 3153,
+  "n_candidate_genes_scored": 2402,
+  "n_control_genes_scored": 2266,
+  "n_dmr_proxy_genes_scored": 2060,
+  "n_tn_dmr_genes_input": 3000,
+  "n_tn_dmr_genes_scored": 2311,
+  "n_tn_limma_genes_input": 3000,
+  "n_tn_limma_genes_scored": 2307,
+  "n_conditioned_remain_genes_input": 2759,
+  "n_conditioned_remain_genes_scored": 2119,
+  "n_residual_intersect_conditioned_input": 150,
+  "intersect_arm": {
+    "n_intersect_scored": 107,
+    "mean_intersect": -0.2372194888601591,
+    "median_intersect": -0.05970191001774149
+  },
+  "vs_lineage_controls": {
+    "n_residual_candidates": 2402,
+    "n_lineage_controls": 2266,
+    "mean_residual_candidates": -0.2899708824807027,
+    "mean_lineage_controls": -0.08396970096662204,
+    "median_residual_candidates": -0.08824213762269653,
+    "median_lineage_controls": -0.017530458264949485,
+    "delta_mean": -0.20600118151408064,
+    "mannwhitney_u": 1899057.0,
+    "p_one_sided_less": 9.913189188300911e-72
+  },
+  "vs_dmr_proxy_controls": {
+    "n_residual_candidates": 2402,
+    "n_dmr_proxy_controls": 2060,
+    "mean_residual_candidates": -0.2899708824807027,
+    "mean_dmr_proxy_controls": -0.06535669179844332,
+    "median_residual_candidates": -0.08824213762269653,
+    "median_dmr_proxy_controls": -0.015197687321715007,
+    "delta_mean": -0.22461419068225935,
+    "mannwhitney_u": 1663247.0,
+    "p_one_sided_less": 5.6292505918882984e-80
+  },
+  "vs_tn_dmr_controls": {
+    "n_residual_candidates": 2402,
+    "n_tn_dmr_controls": 2311,
+    "mean_residual_candidates": -0.2899708824807027,
+    "mean_tn_dmr_controls": -0.04310652524749473,
+    "median_residual_candidates": -0.08824213762269653,
+    "median_tn_dmr_controls": -0.0008934335623991584,
+    "delta_mean": -0.24686435723320796,
+    "mannwhitney_u": 1679993.0,
+    "p_one_sided_less": 5.220978790085814e-122
+  },
+  "vs_tn_limma_controls": {
+    "n_residual_candidates": 2402,
+    "n_tn_limma_controls": 2307,
+    "mean_residual_candidates": -0.2899708824807027,
+    "mean_tn_limma_controls": -0.042317595239637185,
+    "median_residual_candidates": -0.08824213762269653,
+    "median_tn_limma_controls": 4.8150389032981703e-05,
+    "delta_mean": -0.2476532872410655,
+    "mannwhitney_u": 1673262.0,
+    "p_one_sided_less": 9.674905097597847e-123
+  },
+  "vs_conditioned_remain_controls": {
+    "n_residual_candidates": 2402,
+    "n_conditioned_remain_controls": 2119,
+    "mean_residual_candidates": -0.2899708824807027,
+    "mean_conditioned_remain_controls": -0.038287599850841264,
+    "median_residual_candidates": -0.08824213762269653,
+    "median_conditioned_remain_controls": -0.0014838833641796659,
+    "delta_mean": -0.2516832826298614,
+    "mannwhitney_u": 1536158.0,
+    "p_one_sided_less": 1.0744382884897248e-117
+  },
+  "vs_genome_background": {
+    "n_residual_candidates": 2402,
+    "n_genome_background": 17916,
+    "mean_residual_candidates": -0.2899708824807027,
+    "mean_genome_background": -0.14314835040855076,
+    "median_residual_candidates": -0.08824213762269653,
+    "median_genome_background": -0.035527830491691934,
+    "delta_mean": -0.14682253207215193,
+    "mannwhitney_u": 16996430.0,
+    "p_one_sided_less": 2.978310345376734e-63
+  },
+  "control_definitions": {
+    "lineage_controls": "genes from lineage-dominated, non-residual-candidate probes",
+    "dmr_proxy_controls": "genes from top-decile frac_lineage probes excluding residual candidates (proxy for conventional lineage DMRs)",
+    "tn_dmr_controls": "genes from tumor vs Solid Tissue Normal Welch/BH DMR probes (phase1/tn_dmr/; excludes residual-candidate genes)",
+    "tn_limma_controls": "genes from tumor vs Solid Tissue Normal limma/eBayes M-value DMR probes (phase1/tn_dmr_limma/; excludes residual-candidate genes)",
+    "conditioned_remain_controls": "genes from type+purity-conditioned TN-DMR remainers among raw Welch consensus (phase1/tn_dmr_conditioned/; excludes residual-candidate genes)"
+  },
+  "interpretation": "More negative mean gene effect = stronger CRISPR dependency. Primary punchline: residual candidates vs raw TN-DMR and vs conditioned-remaining. Freeze DepMap release + DMR definition before manuscript claims."
+}

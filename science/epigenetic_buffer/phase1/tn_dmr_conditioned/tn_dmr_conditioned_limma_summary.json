@@ -1,0 +1,8 @@
+{
+  "method": "limma_on_type_purity_residuals",
+  "n_raw": 4211,
+  "n_conditioned_consensus": 2683,
+  "n_remain": 2371,
+  "frac_buffer": 0.437,
+  "n_remain_genes": 2614
+}

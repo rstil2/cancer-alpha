@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-08-08T17:37:31.516860+00:00",
+  "estimand": "partition_confined_residual_vs_type_permutation",
+  "n_patients": 4063,
+  "n_probes": 23558,
+  "n_folds": 5,
+  "n_permutations": 100,
+  "smoke": false,
+  "all_probes": {
+    "label": "all_probes",
+    "n": 23558,
+    "mean_cv_frac_residual": 0.7224090903671756,
+    "median_cv_frac_residual": 0.7339464868202048,
+    "n_sig_absorbed_q01": 23512,
+    "frac_sig_absorbed_q01": 0.9980473724424824,
+    "n_non_absorbed_q01": 46,
+    "frac_non_absorbed_q01": 0.001952627557517616
+  },
+  "tn_dmr_universe": {
+    "label": "tn_dmr_universe",
+    "n": 4211,
+    "mean_cv_frac_residual": 0.5785974430160074,
+    "median_cv_frac_residual": 0.5850566148881502,
+    "n_sig_absorbed_q01": 4211,
+    "frac_sig_absorbed_q01": 1.0,
+    "n_non_absorbed_q01": 0,
+    "frac_non_absorbed_q01": 0.0
+  },
+  "note": "q_absorbed: BH FDR for observed CV residual being smaller than type-permuted null (lineage absorbs residual). Non-absorbed fraction is a secondary axis, not the primary DMR-universe buffer prevalence."
+}
